@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Nov 18 02:28:19 2026
+# Process ID         : 24168
+# Current directory  : C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.runs/synth_1
+# Command line       : vivado.exe -log cla_4bit_registered_tb.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source cla_4bit_registered_tb.tcl
+# Log file           : C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.runs/synth_1/cla_4bit_registered_tb.vds
+# Journal file       : C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.runs/synth_1\vivado.jou
+# Running On         : LAPTOP-CGAC1DSH
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16890 MB
+# Swap memory        : 18253 MB
+# Total Virtual      : 35143 MB
+# Available Virtual  : 11732 MB
+#-----------------------------------------------------------
+source cla_4bit_registered_tb.tcl -notrace

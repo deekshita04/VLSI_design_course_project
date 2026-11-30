@@ -1,0 +1,85 @@
+* SPICE3 file created from dff.ext - technology: scmos
+
+.include TSMC_180nm.txt
+
+.param SUPPLY = 1.8
+.param LAMBDA = 0.09u
+
+.option scale=0.09u
+.global gnd vdd
+
+Vdd vdd gnd 'SUPPLY'
+va0 D_in gnd PWL(
++ 0ns   0
++ 3ns   0
++ 3.1ns 1.8
++ 7ns   1.8
++ 7.1ns 0
++ 12ns  0)
+vclk clk gnd PULSE(0V 1.8V 2ns 0.1ns 0.1ns 1ns 2ns)
+
+
+M1000 B clk vdd vdd CMOSP w=20 l=2
++  ad=440 pd=124 as=2860 ps=806
+M1001 B A x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1002 B A vdd vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 gnd clk x1/x Gnd CMOSN w=20 l=2
++  ad=1430 pd=392 as=0 ps=0
+M1004 C B vdd vdd CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1005 C D vdd vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 x2/x1 B x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1007 C clk vdd vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 C D x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1009 gnd clk x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 D C vdd vdd CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1011 D d_in x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1012 D d_in vdd vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1013 gnd C x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1014 A B vdd vdd CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1015 A D x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1016 A D vdd vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1017 gnd B x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1018 q x6/y vdd vdd CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1019 q B x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1020 q B vdd vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1021 gnd x6/y x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1022 x6/y q vdd vdd CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1023 x6/y C x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1024 x6/y C vdd vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1025 gnd q x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 vdd Gnd 11.11fF
+C1 gnd Gnd 15.32fF
+C2 D Gnd 2.04fF
+C3 clk Gnd 2.66fF
+C4 B Gnd 2.97fF
+
+.tran 0.01ns 10ns 
+
+.control
+run
+plot V(clk) V(d_in) V(q)
+.endc

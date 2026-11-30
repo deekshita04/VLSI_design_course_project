@@ -1,0 +1,23 @@
+1-BIT FULL ADDER POST-LAYOUT DELAY RESULTS
+All delays measured at 50 percent VDD = 0.9 V
+ 
+A -> S
+tpHL = 3.34654E-10
+tpLH = 3.54234E-10
+A -> Cout
+tpLH = 9.87837E-11
+tpHL = 7.6534E-11
+ 
+B -> S
+tpHL = 2.77488E-10
+tpLH = 2.80424E-10
+B -> Cout
+tpLH = 1.00254E-10
+tpHL = 1.00169E-10
+ 
+Cin -> S
+tpHL = 1.05809E-10
+tpLH = 1.25829E-10
+Cin -> Cout
+tpLH = 7.4869E-11
+tpHL = 7.62154E-11

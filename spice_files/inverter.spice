@@ -1,0 +1,20 @@
+* SPICE3 file created from inverter.ext - technology: scmos
+.include TSMC_180nm.txt
+.param SUPPLY = 1.8
+.option scale=0.09u
+
+Vdd vdd gnd 'SUPPLY'
+Vin input gnd pwl (0 0V 0.5ns 0V 1ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+
+M1000 output input Vdd w_0_0# CMOSP w=20 l=2
++  ad=220 pd=62 as=220 ps=62
+M1001 output input gnd Gnd CMOSN w=10 l=2
++  ad=110 pd=42 as=110 ps=42
+C0 w_0_0# Gnd 1.37fF
+
+.tran 0.05ns 10ns
+
+.control
+run 
+plot V(input) V(output)
+.endc

@@ -1,0 +1,44 @@
+* SPICE3 file created from xor2.ext - technology: scmos
+.include TSMC_180nm.txt
+.param SUPPLY = 1.8
+.option scale=0.09u
+
+Vdd vdd gnd 'SUPPLY'
+Vin1 a gnd pwl (0 0V 0.9ns 0V 1ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+Vin2 b gnd pwl (0 0V 1.9ns 0V 2ns 1.8V 4.5ns 1.8V 4.6ns 0V 10ns 0V)
+
+M1000 a_bar a vdd w_n65_n67# CMOSP w=20 l=2
++  ad=260 pd=66 as=2440 ps=388
+M1001 vdd b b_bar w_225_n59# CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1002 a_bar a gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=1210 ps=266
+M1003 a_34_n53# a_bar vdd w_n65_n67# CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1004 vdd a a_87_n53# w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1005 gnd b b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1006 y b_bar a_87_n53# w_n65_n67# CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1007 a_34_n147# a_bar y Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1008 y b a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 a_34_n147# a gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 gnd b_bar a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 a_34_n53# b y w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 gnd Gnd 7.20fF
+C1 vdd Gnd 2.36fF
+C2 a Gnd 2.69fF
+C3 w_n65_n67# Gnd 21.27fF
+
+.tran 0.05ns 10ns
+
+.control
+run 
+plot V(a) V(b) V(y)
+.endc

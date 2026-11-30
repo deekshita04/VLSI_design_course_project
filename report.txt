@@ -1,0 +1,355 @@
+\pdfoutput=1
+\documentclass{IEEEphot}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+
+\title{VLSI Design : Course Project}
+
+\author{Deekshita Addlagatta,\\
+~\IEEEmembership{deekshita.addlagatta@students.iiit.ac.in,
+\\~2022102079}}
+
+\maketitle
+\begin{receivedinfo}%
+\end{receivedinfo}
+\begin{abstract}
+A 4-bit carry lookahead adder (CLA) was designed using static CMOS cells in 180-nm technology and reused in an 8-bit datapath supporting two operating modes. The motivation for this work is to evaluate how a compact, reusable CLA cell can be characterized across design abstractions—from netlist to layout to behavioral model—while supporting dynamic datapath widths through the SMID parameter. To this end, the adder was first implemented as a netlist in NGSPICE, and its combinational and sequential delays were recorded. A layout generated in MAGIC was then used to evaluate post-layout functionality and delay performance, enabling comparison against pre-layout results. Two CLA blocks were subsequently combined according to the SMID parameter to form an 8-bit adder that can also operate as two 4-bit adders, with pre-layout and post-layout operation and performance again recorded to assess scalability and mode reconfiguration. Finally, a behavioral Verilog implementation describing the selected logic was tested in Vivado as a proof of concept, demonstrating consistency across physical and behavioral design domains.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Carry Look-ahead Adder, propagate, generate, netlist, layout, synthesis, SMID, boolean board
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\subsection{Ripple Carry Adder}
+A binary ripple-carry adder works in the same way as most pencil-and-paper methods of addition. Starting at the least significant digit position, the two corresponding digits are added and a result is obtained. A "carry out" may occur if the result requires a higher digit; for example, "9 + 5 = 4, carry 1". Binary arithmetic works in the same fashion, with fewer digits. In this case, there are only four possible operations, 0+0, 0+1, 1+0 and 1+1; the 1+1 case generates a carry. Accordingly, all digit positions other than the rightmost one need to wait on the possibility of having to add an extra 1 from a carry on the digits one position to the right.
+
+This means that no digit position can have an absolutely final value until it has been established whether or not a carry is coming in from the right. Moreover, if the sum without a carry is the highest value in the base (1 in binary arithmetic), it is not possible to tell whether or not a given digit position is going to pass on a carry to the position on its left. At worst, when a whole sequence of sums comes to 11111111… (in binary), nothing can be deduced at all until the value of the carry coming in from the right is known; that carry must be propagated to the left, one step at a time, as each digit position evaluates "1 + 1 = 0, carry 1". It is the "rippling" of the carry from right to left that gives the ripple-carry adder its name and slowness. When adding 32-bit integers, for instance, allowance has to be made for the possibility that a carry could have to ripple through every one of the 32 one-bit adders.
+
+\subsection{Carry Lookahead Adder}
+A carry-lookahead adder (CLA) or fast adder is a type of electronics adder used in digital logic. A carry-lookahead adder improves speed by reducing the amount of time required to determine carry bits. The carry-lookahead adder calculates one or more carry bits before the sum, which reduces the wait time to calculate the result of the larger-value bits of the adder.\\
+\subsubsection{The lookahead logic}
+Carry-lookahead logic uses the concepts of generating and propagating carries. The addition of two 1-digit inputs A and B is said to generate if the addition will always carry, regardless of whether there is an input-carry (equivalently, regardless of whether any less significant digits in the sum carry).
+\[
+G_i = A_i \cdot B_i
+\]
+The addition of two 1-digit inputs A and B is said to propagate if the addition will carry whenever there is an input carry (equivalently, when the next less significant digit in the sum carries).
+\[
+P_i =  A_i \oplus B_i
+\]
+
+For each bit in a binary sequence to be added, the carry-lookahead logic will determine whether that bit pair will generate a carry or propagate a carry. This allows the circuit to "pre-process" the two numbers being added to determine the carry ahead of time. Then, when the actual addition is performed, there is no delay from waiting for the ripple-carry effect (or time it takes for the carry from the first full adder to be passed down to the last full adder). So the sum and carry bits can be written as -
+\[
+S_i = P_i\oplus C_i
+\]
+\[
+C_{i+1} = G_i + P_i \cdot C_i
+\]
+
+\section{The Four Bit Adder}
+So the logic of the four bit adder can be written as-
+\[
+C_1 = A_0 \cdot B_0 + (A_0 \oplus B_0) \cdot Cin 
+\]
+\[
+C_2 = A_1 \cdot B_1 + ((A_1 \oplus B_1) (A_0 \cdot B_0 + (A_0 \oplus B_0) \dot Cin) 
+\]
+\[
+C_3 = A_2 \cdot B_2 + (A_2 \oplus B_2) (A_1 \cdot B_1 +((A_1 \oplus B_1) (A_0 \cdot B_0 + (A_0 \oplus B_0) \dot Cin) )
+\]
+\[
+C_{out} = A_3 \cdot B_3 + (A_3 \oplus B_3) \cdot A_2 \cdot B_2 + (A_2 \oplus B_2) (A_1 \cdot B_1 + 
+((A_1 \oplus B_1) (A_0 \cdot B_0 + (A_0 \oplus B_0) \dot Cin) )  
+\]
+\\
+
+\subsection{Design Details} 
+The entire circuit was designed in the static CMOS style for 180nm technology. The supply voltage is 1.8 V. The parameter lambda $\lambda = 0.09 \mu m$. The length of all gates is $2\lambda$. Static CMOS was chosen because of its low power consumption, straight-forward design, lower susceptibility to noise and high noise margin. The trade-off in choosing static CMOS style is higher area and slower switching speed.
+\subsubsection{Basic gate description}
+\paragraph{Inverter}
+Basic CMOS inverter is used with length =$10*\lambda$, width = $20*\lambda$. The pull-up network consists of 1 PMOS and  the pull down network consists of 1 NMOS.
+\newpage
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{inv.png}
+\caption{Static CMOS inverter}
+\label{fig_env1}
+\end{figure}
+\begin{verbatim}
+.subckt inv y x vdd gnd
+.param width_N = width_n_min
+.param width_P = width_p_min
+M1 y x gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M2 y x vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+.ends inv
+\end{verbatim}
+
+
+
+\paragraph{Two input NAND gate}
+Sizing of the NAND gate - length =$20*\lambda$, width = $20*\lambda$. The pull-up network consists of 2 PMOS connected in parallel and the pull down network consists of 2 NMOS connected in series.
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{nand2.png}
+\caption{Two input NAND gate}
+\label{fig_env1}
+\end{figure}
+\begin{verbatim}
+.subckt nand_2 y a b vdd gnd
+.param width_N = 2*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M3 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M4 k b gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_2
+\end{verbatim}
+
+\paragraph{Three input NAND gate}
+Sizing of the NAND gate - length =$30*\lambda$, width = $20*\lambda$. The pull-up network consists of 3 PMOS connected in parallel and the pull down network consists of 3 NMOS connected in series.
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{nand3.png}
+\caption{Three input NAND gate}
+\label{fig_env1}
+\end{figure}
+\begin{verbatim}
+.subckt nand_3 y a b c vdd gnd
+.param width_N = 3*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y c vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M4 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M5 k b k1 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 k1 c gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_3
+\end{verbatim}
+
+\paragraph{Four input NAND gate}
+Sizing of the NAND gate - length =$40*\lambda$. width = $20*\lambda$. The pull-up network consists of 4 PMOS connected in parallel and the pull down network consists of 4 NMOS connected in series.
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{nand4.png}
+\caption{Four input NAND gate}
+\label{fig_env1}
+\end{figure}
+\begin{verbatim}
+.subckt nand_4 y a b c d vdd gnd
+.param width_N = 4*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y c vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 y d vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M5 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 k b k1 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 k1 c k2 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 k2 d gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_4
+\end{verbatim}
+
+\paragraph{Five input NAND gate}
+Sizing of the NAND gate - length =$50*\lambda$, width = $20*\lambda$. The pull-up network consists of 5 PMOS connected in parallel and the pull down network consists of 5 NMOS connected in series.
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{nand5.png}
+\caption{Five input NAND gate}
+\label{fig_env1}
+\end{figure}
+\begin{verbatim}
+.subckt nand_5 y a b c d e vdd gnd
+.param width_N = 5*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y c vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 y d vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M5 y e vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M6 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 k b k1 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 k1 c k2 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M9 k2 d k3 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M10 k3 e gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_5
+\end{verbatim}
+
+\paragraph{Two input XOR gate}
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{xor2.png}
+\caption{Two inout XOR gate}
+\label{fig_env1}
+\end{figure}
+Sizing of the NAND gate - length =$20*\lambda$, width = $40*\lambda$. The pull-up network consists of two pairs of PMOS connected in parallel and each pair connected to each other in series. The pull down network consists of two pairs of NMOS connected in series and each pair connected to each other in parallel.
+\begin{verbatim}
+.subckt xor y a b vdd gnd
+x1 a_bar a vdd gnd inv
+x2 b_bar b vdd gnd inv
+//pmos -> (a_bar series b) parallel (a series b_bar)
+// vdd - a_bar - k - b - y, vdd - a - l - b_bar - y
+.param width_N = 2*width_n_min
+.param width_P = 2*width_p_min
+
+M1 k a_bar vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b k vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 l a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 y b_bar l vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+//nmos -> (a_bar parallel b) series (a parallel b_bar)
+M5 y a_bar m gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 y b m gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 m a gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 m b_bar gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends xor
+\end{verbatim}
+
+\paragraph{D flip-flop}
+Master slave, positive edge triggered flip- flop using 6 two input NAND gates.
+\begin{verbatim}
+x1 B clk A vdd gnd nand_2
+x2 C clk B D vdd gnd nand_3
+x3 D d_in C vdd gnd nand_2
+x4 A B D vdd gnd nand_2
+x5 q B q_bar vdd gnd nand_2
+x6 q_bar C q vdd gnd nand_2 
+\end{verbatim}
+\begin{figure}[h]
+\centering
+\includegraphics[width=8cm]{dff.png}
+\caption{Two inout XOR gate}
+\label{fig_env1}
+\end{figure}
+
+
+
+\section{Circuit}
+
+\subsection{Combinational circuit}
+To get a 4 bit CLA, the gates are connected in the following manner - 
+\begin{verbatim}
+    //bit - 1
+x1 G_c_0 A0 B0 vdd gnd nand_2
+x2 P0 A0 B0 vdd gnd xor
+x3 S0 cin P0 vdd gnd xor
+x4 k0 P0 cin vdd gnd nand_2
+x5 c1 G_c_0 k0 vdd gnd nand_2
+
+
+//bit - 2
+x6 G_c_1 A1 B1 vdd gnd nand_2
+x7 P1 A1 B1 vdd gnd xor
+x8 S1 c1 P1 vdd gnd xor
+x9 G0 G_c_0 vdd gnd inv
+x10 k11 P1 G0 vdd gnd nand_2
+x11 k12 P1 P0 cin vdd gnd nand_3
+x12 c2 G_c_1 k11 k12 vdd gnd nand_3
+
+
+
+//bit - 3
+x13 G_c_2 A2 B2 vdd gnd nand_2
+x14 P2 A2 B2 vdd gnd xor
+x15 S2 c2 P2 vdd gnd xor
+x16 G1 G_c_1 vdd gnd inv
+x17 k21 P2 G1 vdd gnd nand_2
+x18 k22 P2 P1 G0 vdd gnd nand_3
+x19 k23 P2 P1 P0 cin vdd gnd nand_4
+x20 c3 G_c_2 k21 k22 k23 vdd gnd nand_4
+
+
+//bit - 4
+x21 G_c_3 A3 B3 vdd gnd nand_2
+x22 P3 A3 B3 vdd gnd xor
+x23 S3 c3 P3 vdd gnd xor
+x24 G2 G_c_2 vdd gnd inv
+x25 k31 P3 G2 vdd gnd nand_2
+x26 k32 P3 P2 G1 vdd gnd nand_3
+x27 k33 P3 P2 P1 G0 vdd gnd nand_4
+x28 k34 P3 P2 P1 P0 cin vdd gnd nand_5
+x29 cout G_c_3 k31 k32 k33 k34 vdd gnd nand_5
+\end{verbatim}
+\begin{figure}[h]
+\centering
+\includegraphics[width=16cm]{cla_comb.png}
+\caption{4 bit CLA adder}
+\label{fig_env1}
+\end{figure}
+
+
+
+\section{Results}
+
+
+
+\section{Conclusions}
+   
+
+\section*{Acknowledgements}
+
+
+%% \ackrule
+
+\bibliographystyle{IEEEtran}
+\bibliography{thesis}
+
+%\section*{Biographies}
+
+%\textbf{P. W. Wachulak} received the degree${\ldots}$ \\[6pt]
+%\textbf{M. C. Marconi} received the degree${\ldots}$ \\[6pt]
+%\textbf{R. A. Bartels} received the degree${\ldots}$ \\[6pt]
+%\textbf{C. S. Menoni} received the degree${\ldots}$ \\[6pt]
+%\textbf{J. J. Rocca} received the degree${\ldots}$
+
+
+
+\end{document}

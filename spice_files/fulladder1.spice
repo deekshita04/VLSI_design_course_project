@@ -1,0 +1,184 @@
+* SPICE3 file created from fulladder1.ext - technology: scmos
+
+.include TSMC_180nm.txt
+
+.param SUPPLY = 1.8
+.option scale=0.09u
+
+.global gnd vdd
+Vdd vdd gnd {SUPPLY}
+
+* Exhaustive binary-count stimulus.
+* Sample in the middle of each 1 ns vector interval.
+Va   A   gnd PULSE(0 1.8 1ns 0.05ns 0.05ns 0.90ns 2ns)
+Vb   B   gnd PULSE(0 1.8 2ns 0.05ns 0.05ns 1.90ns 4ns)
+Vcin cin gnd PULSE(0 1.8 4ns 0.05ns 0.05ns 3.90ns 8ns)
+
+M1000 k P vdd N_K/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=6200 ps=1148
+M1001 k cin N_K/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1002 k cin vdd N_K/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 gnd P N_K/x Gnd CMOSN w=20 l=2
++  ad=3080 pd=718 as=0 ps=0
+M1004 cout G_c vdd N_COUT/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1005 cout k N_COUT/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1006 cout k vdd N_COUT/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 gnd G_c N_COUT/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 G_c B vdd N_GC/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1009 G_c A N_GC/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1010 G_c A vdd N_GC/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 gnd B N_GC/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 X_P/a_bar A vdd X_P/w_n65_n67# CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1013 vdd B X_P/b_bar X_P/w_225_n59# CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1014 X_P/a_bar A gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1015 X_P/a_34_n53# X_P/a_bar vdd X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1016 vdd A X_P/a_87_n53# X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1017 gnd B X_P/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1018 P X_P/b_bar X_P/a_87_n53# X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1019 X_P/a_34_n147# X_P/a_bar P Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1020 P B X_P/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1021 X_P/a_34_n147# A gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1022 gnd X_P/b_bar X_P/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1023 X_P/a_34_n53# B P X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1024 X_S/a_bar cin vdd X_S/w_n65_n67# CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1025 vdd P X_S/b_bar X_S/w_225_n59# CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1026 X_S/a_bar cin gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1027 X_S/a_34_n53# X_S/a_bar vdd X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1028 vdd cin X_S/a_87_n53# X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1029 gnd P X_S/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1030 S X_S/b_bar X_S/a_87_n53# X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1031 X_S/a_34_n147# X_S/a_bar S Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1032 S P X_S/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1033 X_S/a_34_n147# cin gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1034 gnd X_S/b_bar X_S/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1035 X_S/a_34_n53# P S X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 gnd Gnd 17.50fF
+C1 vdd Gnd 8.22fF
+C2 S Gnd 2.66fF
+C3 X_S/w_n65_n67# Gnd 21.27fF
+C4 A Gnd 9.49fF
+C5 X_P/w_n65_n67# Gnd 21.27fF
+
+
+.tran 0.005ns 8.5ns
+
+.control
+run
+
+* ------------------------------------------------------------
+* Visual tests
+* ------------------------------------------------------------
+set curplottitle="FullAdder Inputs"
+plot v(A) v(B) v(cin)
+
+set curplottitle="FullAdder Internal Nodes"
+plot v(P) v(G_c) v(k)
+
+set curplottitle="FullAdder Outputs"
+plot v(A) v(B) v(cin) v(S) v(cout)
+
+* ------------------------------------------------------------
+* Exhaustive automatic functional test
+* A B cin -> expected decimal result = A+B+cin
+* actual decimal result = S + 2*cout
+* ------------------------------------------------------------
+echo "time_ns A B cin P G_c k S cout expected actual status" > fulladder1_results.txt
+
+let ts = 0.5n
+let idx = 0
+let errors = 0
+
+while idx lt 8
+    meas tran av   FIND v(A)     AT=$&ts
+    meas tran bv   FIND v(B)     AT=$&ts
+    meas tran civ  FIND v(cin)   AT=$&ts
+    meas tran pv   FIND v(P)     AT=$&ts
+    meas tran gcv  FIND v(G_c)   AT=$&ts
+    meas tran kv   FIND v(k)     AT=$&ts
+    meas tran sv   FIND v(S)     AT=$&ts
+    meas tran cov  FIND v(cout)  AT=$&ts
+
+    let al  = av  gt 0.9
+    let bl  = bv  gt 0.9
+    let cil = civ gt 0.9
+    let pl  = pv  gt 0.9
+    let gcl = gcv gt 0.9
+    let kl  = kv  gt 0.9
+    let sl  = sv  gt 0.9
+    let col = cov gt 0.9
+
+    let expected = al + bl + cil
+    let actual   = sl + 2*col
+
+    if actual ne expected
+        echo "$&ts $&al $&bl $&cil $&pl $&gcl $&kl $&sl $&col $&expected $&actual FAIL" >> fulladder1_results.txt
+        let errors = errors + 1
+    else
+        echo "$&ts $&al $&bl $&cil $&pl $&gcl $&kl $&sl $&col $&expected $&actual PASS" >> fulladder1_results.txt
+    end
+
+    let ts = ts + 1n
+    let idx = idx + 1
+end
+
+echo "-------------------------------------------" >> fulladder1_results.txt
+echo "Total functional mismatches = $&errors" >> fulladder1_results.txt
+
+print errors
+
+* ------------------------------------------------------------
+* Rail-quality checks at the eight stable sample points.
+* These analog values are useful even if the logic threshold test passes.
+* ------------------------------------------------------------
+meas tran S000    FIND v(S)    AT=0.5ns
+meas tran C000    FIND v(cout) AT=0.5ns
+meas tran S100    FIND v(S)    AT=1.5ns
+meas tran C100    FIND v(cout) AT=1.5ns
+meas tran S010    FIND v(S)    AT=2.5ns
+meas tran C010    FIND v(cout) AT=2.5ns
+meas tran S110    FIND v(S)    AT=3.5ns
+meas tran C110    FIND v(cout) AT=3.5ns
+meas tran S001    FIND v(S)    AT=4.5ns
+meas tran C001    FIND v(cout) AT=4.5ns
+meas tran S101    FIND v(S)    AT=5.5ns
+meas tran C101    FIND v(cout) AT=5.5ns
+meas tran S011    FIND v(S)    AT=6.5ns
+meas tran C011    FIND v(cout) AT=6.5ns
+meas tran S111    FIND v(S)    AT=7.5ns
+meas tran C111    FIND v(cout) AT=7.5ns
+
+.endc

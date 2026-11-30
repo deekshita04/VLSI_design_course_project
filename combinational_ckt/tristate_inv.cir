@@ -1,0 +1,30 @@
+.include TSMC_180nm.txt
+// length = 2*lambda 
+
+.param SUPPLY = 1.8
+.param LAMBDA = 0.09u
+.param width_N={20*LAMBDA}
+.param width_P={40*LAMBDA}
+.global gnd vdd
+
+Vdd vdd gnd 'SUPPLY'
+va x gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 5.5ns 1.8V 5.6ns 0V 10ns 0V)
+vb en gnd pwl (0 0V 3.4ns 0V 3.5ns 1.8V 7.5ns 1.8V 7.6ns 0V 10ns 0V)
+
+M1 kp en vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y x kp vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y x kn gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M4 vdd x gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+.tran 0.01ns 10ns 
+
+.control
+run
+plot V(x) V(en) V(y) 
+.endc
+
+

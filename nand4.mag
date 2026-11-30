@@ -1,0 +1,120 @@
+magic
+tech scmos
+timestamp 1793630943
+<< nwell >>
+rect -60 0 -20 34
+rect 0 0 40 34
+rect 50 0 90 34
+rect 100 0 140 34
+<< ntransistor >>
+rect -40 -67 -38 -27
+rect 20 -67 22 -27
+rect 70 -67 72 -27
+rect 120 -67 122 -27
+<< ptransistor >>
+rect -40 7 -38 27
+rect 20 7 22 27
+rect 70 7 72 27
+rect 120 7 122 27
+<< ndiffusion >>
+rect -41 -67 -40 -27
+rect -38 -67 -36 -27
+rect 19 -67 20 -27
+rect 22 -67 23 -27
+rect 69 -67 70 -27
+rect 72 -67 73 -27
+rect 119 -67 120 -27
+rect 122 -67 123 -27
+<< pdiffusion >>
+rect -42 7 -40 27
+rect -38 7 -36 27
+rect 18 7 20 27
+rect 22 7 24 27
+rect 68 7 70 27
+rect 72 7 74 27
+rect 118 7 120 27
+rect 122 7 124 27
+<< ndcontact >>
+rect -36 -67 -27 -27
+rect 123 -67 133 -27
+<< pdcontact >>
+rect -51 7 -42 27
+rect -36 7 -27 27
+rect 9 7 18 27
+rect 24 7 33 27
+rect 59 7 68 27
+rect 74 7 83 27
+rect 109 7 118 27
+rect 124 7 133 27
+<< polysilicon >>
+rect -40 27 -38 31
+rect 20 27 22 31
+rect 70 27 72 31
+rect 120 27 122 31
+rect -40 -7 -38 7
+rect 20 -3 22 7
+rect -39 -15 -38 -7
+rect 21 -11 22 -3
+rect 70 -4 72 7
+rect 120 -4 122 7
+rect 71 -11 72 -4
+rect 121 -11 122 -4
+rect -40 -27 -38 -15
+rect 20 -27 22 -11
+rect 70 -27 72 -11
+rect 120 -27 122 -11
+rect -40 -74 -38 -67
+rect 20 -76 22 -67
+rect 70 -77 72 -67
+rect 120 -74 122 -67
+<< polycontact >>
+rect -46 -15 -39 -7
+rect 14 -11 21 -3
+rect 64 -11 71 -4
+rect 114 -11 121 -4
+<< metal1 >>
+rect -66 33 147 43
+rect -51 27 -42 33
+rect 9 27 18 33
+rect 59 27 68 33
+rect 109 27 118 33
+rect -66 -15 -46 -7
+rect -36 -17 -27 7
+rect -6 -11 14 -3
+rect 24 -17 33 7
+rect 48 -11 64 -4
+rect 74 -17 83 7
+rect 98 -11 114 -4
+rect 124 -7 133 7
+rect 124 -15 147 -7
+rect 124 -17 133 -15
+rect -36 -24 133 -17
+rect -36 -27 -27 -24
+rect 123 -79 133 -67
+rect 105 -88 144 -79
+<< ndm12contact >>
+rect -51 -67 -41 -27
+rect 9 -67 19 -27
+rect 23 -67 33 -27
+rect 59 -67 69 -27
+rect 73 -67 83 -27
+rect 109 -67 119 -27
+<< metal2 >>
+rect -41 -67 9 -27
+rect 33 -67 59 -27
+rect 83 -67 109 -27
+<< labels >>
+rlabel metal1 19 38 19 38 5 Vdd
+rlabel metal1 119 38 119 38 5 Vdd
+rlabel metal1 140 -11 140 -11 1 y
+rlabel metal1 69 38 69 38 5 Vdd
+rlabel metal1 -41 38 -41 38 5 Vdd
+rlabel metal1 -60 -11 -60 -11 1 a
+rlabel metal1 128 -82 128 -82 1 gnd
+rlabel metal1 0 -7 0 -7 1 b
+rlabel metal1 56 -8 56 -8 1 c
+rlabel metal1 106 -8 106 -8 1 d
+rlabel metal2 96 -42 96 -42 1 x2
+rlabel metal2 45 -41 45 -41 1 x1
+rlabel metal2 -9 -41 -9 -41 1 x0
+<< end >>

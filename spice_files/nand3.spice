@@ -1,0 +1,30 @@
+* SPICE3 file created from nand3.ext - technology: scmos
+
+.include TSMC_180nm.txt
+.param SUPPLY = 1.8
+.option scale=0.09u
+
+Vdd vdd gnd 'SUPPLY'
+Vin1 in1 gnd pwl (0 0V 0.9ns 0V 1ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+Vin2 in2 gnd pwl (0 0V 1.9ns 0V 2ns 1.8V 4.5ns 1.8V 4.6ns 0V 10ns 0V)
+Vin3 in3 gnd pwl (0 0V 1.9ns 0V 2ns 1.8V 4.5ns 1.8V 4.6ns 0V 10ns 0V)
+
+M1001 output in1 Vdd w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1000 output in2 Vdd w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=660 ps=186
+M1003 output in3 Vdd w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 output in1 x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1002 x1 in2 x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1005 gnd in3 x1 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+
+.tran 0.05ns 10ns
+
+.control
+run 
+plot V(in1) V(in2) V(output)
+.endc

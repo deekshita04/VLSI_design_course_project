@@ -1,0 +1,173 @@
+============================================================
+4-BIT CLA EXTRACTED CONNECTIVITY REPORT
+Source: cla4_core.ext
+============================================================
+
+---- PROPAGATE XORs ----
+      A0 -> xor2_0/a
+      B0 -> xor2_0/b
+PASS  P0 XOR inputs
+PASS  P0 XOR output                       xor2_0/y <-> P0
+      A1 -> xor2_2/a
+      B1 -> xor2_2/b
+PASS  P1 XOR inputs
+PASS  P1 XOR output                       xor2_2/y <-> P1
+      A2 -> xor2_4/a
+      B2 -> xor2_4/b
+PASS  P2 XOR inputs
+PASS  P2 XOR output                       xor2_4/y <-> P2
+      A3 -> xor2_6/a
+      B3 -> xor2_6/b
+PASS  P3 XOR inputs
+PASS  P3 XOR output                       xor2_6/y <-> P3
+
+---- GENERATE NANDs ----
+      A0 -> nand2_0/b
+      B0 -> nand2_0/a
+PASS  Gc0 NAND inputs
+PASS  Gc0 output                          nand2_0/y <-> G_c0
+      A1 -> nand2_3/b
+      B1 -> nand2_3/a
+PASS  Gc1 NAND inputs
+PASS  Gc1 output                          nand2_3/y <-> G_c1
+      A2 -> nand2_5/b
+      B2 -> nand2_5/a
+PASS  Gc2 NAND inputs
+PASS  Gc2 output                          nand2_5/y <-> G_c2
+      A3 -> nand2_7/b
+      B3 -> nand2_7/a
+PASS  Gc3 NAND inputs
+PASS  Gc3 output                          nand2_7/y <-> G_c3
+
+---- GENERATE INVERTERS ----
+PASS  G0 inverter input                   inverter_0/x <-> G_c0
+PASS  G0 inverter output                  inverter_0/y <-> G0
+PASS  G1 inverter input                   inverter_1/x <-> G_c1
+PASS  G1 inverter output                  inverter_1/y <-> G1
+PASS  G2 inverter input                   inverter_2/x <-> G_c2
+PASS  G2 inverter output                  inverter_2/y <-> G2
+
+---- CARRY C1 ----
+      P0 -> nand2_1/a
+      cin -> nand2_1/b
+PASS  k0 NAND inputs
+PASS  k0 output                           nand2_1/y <-> K0
+      G_c0 -> nand2_2/b
+      K0 -> nand2_2/a
+PASS  C1 NAND inputs
+PASS  C1 output                           nand2_2/y <-> C1
+
+---- CARRY C2 ----
+      P1 -> nand2_4/b
+      G0 -> nand2_4/a
+PASS  k11 NAND inputs
+PASS  k11 output                          nand2_4/y <-> k11
+      P1 -> nand3_0/b
+      P0 -> nand3_0/a
+      cin -> nand3_0/c
+PASS  k12 NAND3 inputs
+PASS  k12 output                          nand3_0/y <-> k12
+      G_c1 -> nand3_1/c
+      k11 -> nand3_1/b
+      k12 -> nand3_1/a
+PASS  C2 NAND3 inputs
+PASS  C2 output                           nand3_1/y <-> C2
+PASS  C2_SRC has merged into C2
+
+---- CARRY C3 ----
+      P2 -> nand2_6/b
+      G1 -> nand2_6/a
+PASS  k21 NAND inputs
+PASS  k21 output                          nand2_6/y <-> k21
+      P2 -> nand3_2/a
+      P1 -> nand3_2/b
+      G0 -> nand3_2/c
+PASS  k22 NAND3 inputs
+PASS  k22 output                          nand3_2/y <-> k22
+PASS  k22_SRC has merged into k22
+      P2 -> nand4_0/a
+      P1 -> nand4_0/d
+      P0 -> nand4_0/b
+      cin -> nand4_0/c
+PASS  k23 NAND4 inputs
+PASS  k23 output                          nand4_0/y <-> k23
+      G_c2 -> nand4_1/b
+      k21 -> nand4_1/d
+      k22 -> nand4_1/c
+      k23 -> nand4_1/a
+PASS  C3 NAND4 inputs
+PASS  C3 output                           nand4_1/y <-> C3
+
+---- CARRY C4 ----
+      P3 -> nand2_8/b
+      G2 -> nand2_8/a
+PASS  k31 NAND inputs
+PASS  k31 output                          nand2_8/y <-> k31
+      P3 -> nand3_3/a
+      P2 -> nand3_3/b
+      G1 -> nand3_3/c
+PASS  k32 NAND3 inputs
+PASS  k32 output                          nand3_3/y <-> k32
+      P3 -> nand4_2/a
+      P2 -> nand4_2/b
+      P1 -> nand4_2/c
+      G0 -> nand4_2/d
+PASS  k33 NAND4 inputs
+PASS  k33 output                          nand4_2/y <-> k33
+      P3 -> nand5_0/a
+      P2 -> nand5_0/b
+      P1 -> nand5_0/c
+      P0 -> nand5_0/d
+      cin -> nand5_0/e
+PASS  k34 NAND5 inputs
+PASS  k34 output                          nand5_0/y <-> k34
+      G_c3 -> nand5_1/e
+      k31 -> nand5_1/d
+      k32 -> nand5_1/c
+      k33 -> nand5_1/b
+      k34 -> nand5_1/a
+PASS  C4 NAND5 inputs
+PASS  C4 output                           nand5_1/y <-> C4
+
+---- SUM XORs ----
+      P0 -> xor2_1/b
+      cin -> xor2_1/a
+PASS  S0 XOR inputs
+PASS  S0 output                           xor2_1/y <-> S0
+      P1 -> xor2_3/a
+      C1 -> xor2_3/b
+PASS  S1 XOR inputs
+PASS  S1 output                           xor2_3/y <-> S1
+      P2 -> xor2_5/a
+      C2 -> xor2_5/b
+PASS  S2 XOR inputs
+PASS  S2 output                           xor2_5/y <-> S2
+      P3 -> xor2_7/a
+      C3 -> xor2_7/b
+PASS  S3 XOR inputs
+PASS  S3 output                           xor2_7/y <-> S3
+
+---- POWER (informational until rails are finished) ----
+PASS  xor2_0 VDD                          xor2_0/vdd <-> vdd
+PASS  xor2_0 GND                          xor2_0/gnd <-> gnd
+PASS  xor2_1 VDD                          xor2_1/vdd <-> vdd
+PASS  xor2_1 GND                          xor2_1/gnd <-> gnd
+PASS  xor2_2 VDD                          xor2_2/vdd <-> vdd
+PASS  xor2_2 GND                          xor2_2/gnd <-> gnd
+PASS  xor2_3 VDD                          xor2_3/vdd <-> vdd
+PASS  xor2_3 GND                          xor2_3/gnd <-> gnd
+PASS  xor2_4 VDD                          xor2_4/vdd <-> vdd
+PASS  xor2_4 GND                          xor2_4/gnd <-> gnd
+PASS  xor2_5 VDD                          xor2_5/vdd <-> vdd
+PASS  xor2_5 GND                          xor2_5/gnd <-> gnd
+PASS  xor2_6 VDD                          xor2_6/vdd <-> vdd
+PASS  xor2_6 GND                          xor2_6/gnd <-> gnd
+PASS  xor2_7 VDD                          xor2_7/vdd <-> vdd
+PASS  xor2_7 GND                          xor2_7/gnd <-> gnd
+
+============================================================
+SUMMARY
+PASS checks = 74
+FAIL checks = 0
+============================================================
+NOTE: Power failures are expected until parent power rails are connected.

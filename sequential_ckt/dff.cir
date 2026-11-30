@@ -1,0 +1,100 @@
+
+.include TSMC_180nm.txt
+// length = 2*lambda 
+
+.param SUPPLY = 1.8
+.param LAMBDA = 0.09u
+.param width_n_min={10*LAMBDA}
+.param width_p_min={20*LAMBDA}
+.global gnd vdd
+
+Vdd vdd gnd 'SUPPLY'
+.param DOLD=0 DNEW=1.8
+.param GAP=500p
+
+va0 D_in gnd PWL(0 {DOLD}
++ {5n-GAP-50p} {DOLD} {5n-GAP+50p} {DNEW}
++ 10n {DNEW})
+
+vclk clk gnd PULSE(0 1.8 0.95n 100p 100p 1.9n 4n)
+
+
+.subckt nand_2 y a b vdd gnd
+.param width_N = 2*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M3 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M4 k b gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_2
+
+.subckt nand_3 y a b c vdd gnd
+.param width_N = 3*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y c vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M4 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M5 k b k1 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 k1 c gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_3
+
+
+x1 B clk A vdd gnd nand_2
+x2 C clk B D vdd gnd nand_3
+x3 D d_in C vdd gnd nand_2
+x4 A B D vdd gnd nand_2
+x5 q B q_bar vdd gnd nand_2
+x6 q_bar C q vdd gnd nand_2 
+
+.tran 1p 10n 0 1p
+
+.control
+run
+meas tran q_before FIND v(q) AT=4n
+meas tran q_after  FIND v(q) AT=8n
+
+meas tran tpcq_lh TRIG v(clk) VAL=0.9 TD=4.8n RISE=1
++ TARG v(q) VAL=0.9 TD=4.8n RISE=1
+
+plot v(clk) v(d_in) v(q)
+.endc
+.end
+
+//
+//.tran 0.01ns 10ns 
+//
+////.measure tran tpcqlh
+////+ TRIG v(clk) VAL={0.9*SUPPLY} RISE=1
+////+ TARG v(q) VAL={0.9*SUPPLY} RISE=1
+////
+////.measure tran tpcqhl 
+////+ TRIG v(clk) VAL={0.1*SUPPLY} RISE=2 
+////+ TARG v(q) VAL={0.1*SUPPLY} FALL=1
+////
+////.measure tran tpcq PARAM='(tpcqhl+tpcqlh)/2'
+//
+//.control
+//run
+////plot V(clk) V(d_in) V(q)
+//.endc
+
+// MIN SETUP TIME
+// ~29ps
+// MAX TPCQ 
+// 23.99969ps -> 10% degradation 
+// from reference at 500ps -> tpcq = 21.8179ps

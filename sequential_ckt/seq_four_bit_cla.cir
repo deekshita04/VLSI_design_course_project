@@ -1,0 +1,252 @@
+
+.include TSMC_180nm.txt
+// length = 2*lambda 
+
+.param SUPPLY = 1.8
+.param LAMBDA = 0.09u
+.param width_n_min={10*LAMBDA}
+.param width_p_min={20*LAMBDA}
+.global gnd vdd
+
+Vdd vdd gnd 'SUPPLY'
+va0 A0_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va1 A1_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va2 A2_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va3 A3_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+//PULSE(0 1.8 5ns   0.05ns 0.05ns 4.95ns   10ns)
+//PULSE(0 1.8 10ns  0.05ns 0.05ns 9.95ns   20ns)
+//PULSE(0 1.8 20ns  0.05ns 0.05ns 19.95ns  40ns)
+//PULSE(0 1.8 40ns  0.05ns 0.05ns 39.95ns  80ns)
+
+
+vb0 B0_in gnd 0V
+vb1 B1_in gnd 0V
+vb2 B2_in gnd 0V
+vb3 B3_in gnd 0V
+//PULSE(0 1.8 80ns   0.05ns 0.05ns 79.95ns   160ns)
+//PULSE(0 1.8 160ns  0.05ns 0.05ns 159.95ns  320ns)
+//PULSE(0 1.8 320ns  0.05ns 0.05ns 319.95ns  640ns)
+//PULSE(0 1.8 640ns  0.05ns 0.05ns 639.95ns 1280ns)
+
+vcin cin gnd 1.8V
+vclk clk gnd PULSE(0V 1.8V 1ns 0.1ns 0.1ns 2ns 4ns)
+
+
+// p_i = a_i XOR b_i
+// g_i = a_i AND b_i
+// c_i+1 = g_i OR (p_i AND c_i)
+// s_i = p_i XOR c_i
+
+// CMOS LOGIC BEING IMPLEMENTED
+// p_i = (NOT(a_i) AND b_i) OR (a_i AND NOT(b_i))
+// W_p/W_n = 20*lambda/10*lambda
+
+
+
+.subckt inv y x vdd gnd
+.param width_N = width_n_min
+.param width_P = width_p_min
+M1 y x gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M2 y x vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+.ends inv
+
+
+
+.subckt nand_2 y a b vdd gnd
+.param width_N = 2*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M3 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M4 k b gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_2
+
+.subckt nand_3 y a b c vdd gnd
+.param width_N = 3*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y c vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M4 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M5 k b k1 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 k1 c gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_3
+
+.subckt nand_4 y a b c d vdd gnd
+.param width_N = 4*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y c vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 y d vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M5 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 k b k1 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 k1 c k2 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 k2 d gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_4
+
+.subckt nand_5 y a b c d e vdd gnd
+.param width_N = 5*width_n_min
+.param width_P = width_p_min
+//pmos in parallel
+M1 y a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 y c vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 y d vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M5 y e vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+//nmos in series
+M6 y a k gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 k b k1 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 k1 c k2 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M9 k2 d k3 gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M10 k3 e gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends nand_5
+
+
+// xor = a.b_bar+b.a_bar
+// xor_bar = a_bar+b.a+b_bar
+.subckt xor y a b vdd gnd
+x1 a_bar a vdd gnd inv
+x2 b_bar b vdd gnd inv
+//pmos -> (a_bar series b) parallel (a series b_bar)
+// vdd - a_bar - k - b - y, vdd - a - l - b_bar - y
+.param width_N = 2*width_n_min
+.param width_P = 2*width_p_min
+
+M1 k a_bar vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 y b k vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 l a vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 y b_bar l vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} 
++ PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+//nmos -> (a_bar parallel b) series (a parallel b_bar)
+M5 y a_bar m gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 y b m gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 m a gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 m b_bar gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} 
++ PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends xor
+
+.subckt dff clk d_in q q_bar vdd gnd
+x1 B clk A vdd gnd nand_2
+x2 C clk B D vdd gnd nand_3
+x3 D d_in C vdd gnd nand_2
+x4 A B D vdd gnd nand_2
+x5 q B q_bar vdd gnd nand_2
+x6 q_bar C q vdd gnd nand_2 
+.ends dff
+
+
+// p_i = a_i XOR b_i
+// g_i = a_i AND b_i
+// c_i+1 = nand(g_i',nand(p_i,c_i))
+// s_i = p_i XOR c_i
+
+x30 clk A0_in A0 A0_c vdd gnd dff
+x31 clk A1_in A1 A1_c vdd gnd dff
+x32 clk A2_in A2 A2_c vdd gnd dff
+x33 clk A3_in A3 A3_c vdd gnd dff
+x34 clk B0_in B0 B0_c vdd gnd dff
+x35 clk B1_in B1 B1_c vdd gnd dff
+x36 clk B2_in B2 B2_c vdd gnd dff
+x37 clk B3_in B3 B3_c vdd gnd dff
+
+//bit - 1
+x1 G_c_0 A0 B0 vdd gnd nand_2
+x2 P0 A0 B0 vdd gnd xor
+x3 S0 cin P0 vdd gnd xor
+x4 k0 P0 cin vdd gnd nand_2
+x5 c1 G_c_0 k0 vdd gnd nand_2
+
+
+//bit - 2
+x6 G_c_1 A1 B1 vdd gnd nand_2
+x7 P1 A1 B1 vdd gnd xor
+x8 S1 c1 P1 vdd gnd xor
+x9 G0 G_c_0 vdd gnd inv
+x10 k11 P1 G0 vdd gnd nand_2
+x11 k12 P1 P0 cin vdd gnd nand_3
+x12 c2 G_c_1 k11 k12 vdd gnd nand_3
+
+
+
+//bit - 3
+x13 G_c_2 A2 B2 vdd gnd nand_2
+x14 P2 A2 B2 vdd gnd xor
+x15 S2 c2 P2 vdd gnd xor
+x16 G1 G_c_1 vdd gnd inv
+x17 k21 P2 G1 vdd gnd nand_2
+x18 k22 P2 P1 G0 vdd gnd nand_3
+x19 k23 P2 P1 P0 cin vdd gnd nand_4
+x20 c3 G_c_2 k21 k22 k23 vdd gnd nand_4
+
+
+//bit - 4
+x21 G_c_3 A3 B3 vdd gnd nand_2
+x22 P3 A3 B3 vdd gnd xor
+x23 S3 c3 P3 vdd gnd xor
+x24 G2 G_c_2 vdd gnd inv
+x25 k31 P3 G2 vdd gnd nand_2
+x26 k32 P3 P2 G1 vdd gnd nand_3
+x27 k33 P3 P2 P1 G0 vdd gnd nand_4
+x28 k34 P3 P2 P1 P0 cin vdd gnd nand_5
+x29 c4 G_c_3 k31 k32 k33 k34 vdd gnd nand_5
+
+x40 clk c4 cout cout_bar vdd gnd dff
+x41 clk S0 S0_out S0_bar vdd gnd dff
+x42 clk S1 S1_out S1_bar vdd gnd dff
+x43 clk S2 S2_out S2_bar vdd gnd dff
+x44 clk s3 S3_out S3_bar vdd gnd dff 
+
+
+.tran 0.01ns 10ns 
+
+.control
+run
+plot V(clk) V(A0_in) V(S0) V(cout)
+//V(S0) V(S1) V(S2) V(S3) V(cout)
+.endc
+// c_2 = nand(nand(a_1,b_1), 
+

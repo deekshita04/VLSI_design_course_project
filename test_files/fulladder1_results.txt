@@ -1,0 +1,11 @@
+time_ns A B cin P G_c k S cout expected actual status
+5E-10 0 0 0 0 1 1 0 0 0 0 PASS
+1.5E-09 1 0 0 1 1 1 1 0 1 1 PASS
+2.5E-09 0 1 0 1 1 1 1 0 1 1 PASS
+3.5E-09 1 1 0 0 0 1 0 1 2 2 PASS
+4.5E-09 0 0 1 0 1 1 1 0 1 1 PASS
+5.5E-09 1 0 1 1 1 0 0 1 2 2 PASS
+6.5E-09 0 1 1 1 1 0 0 1 2 2 PASS
+7.5E-09 1 1 1 0 0 1 1 1 3 3 PASS
+-------------------------------------------
+Total functional mismatches = 0

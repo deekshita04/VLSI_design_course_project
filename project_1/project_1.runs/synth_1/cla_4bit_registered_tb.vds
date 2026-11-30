@@ -1,0 +1,202 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 17-nov-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Nov 18 02:28:19 2026
+# Process ID         : 24168
+# Current directory  : C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.runs/synth_1
+# Command line       : vivado.exe -log cla_4bit_registered_tb.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source cla_4bit_registered_tb.tcl
+# Log file           : C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.runs/synth_1/cla_4bit_registered_tb.vds
+# Journal file       : C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.runs/synth_1\vivado.jou
+# Running On         : LAPTOP-CGAC1DSH
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16890 MB
+# Swap memory        : 18253 MB
+# Total Virtual      : 35143 MB
+# Available Virtual  : 11732 MB
+#-----------------------------------------------------------
+source cla_4bit_registered_tb.tcl -notrace
+create_project: Time (s): cpu = 00:00:12 ; elapsed = 00:00:08 . Memory (MB): peak = 591.477 ; gain = 267.691
+Command: synth_design -top cla_4bit_registered_tb -part xc7s50csga324-1
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7s50'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 22172
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:16 ; elapsed = 00:00:19 . Memory (MB): peak = 1172.129 ; gain = 573.715
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'cla_4bit_registered_tb' [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:3]
+WARNING: [Synth 8-6896] loop limit (65536) exceeded inside initial block, initial block items will be ignored [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:33]
+WARNING: [Synth 8-11581] system task call 'dumpfile' not supported [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:38]
+WARNING: [Synth 8-11581] system task call 'dumpvars' not supported [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:39]
+WARNING: [Synth 8-6896] event control except as first statement of always block inside initial block, initial block items will be ignored [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:47]
+INFO: [Synth 8-6157] synthesizing module 'cla_4bit_registered' [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/cla4_registered_top.v:1]
+INFO: [Synth 8-6157] synthesizing module 'dff' [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/dff.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'dff' (0#1) [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/dff.v:1]
+INFO: [Synth 8-6157] synthesizing module 'cla_4bit' [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/cla.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'cla_4bit' (0#1) [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/cla.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'cla_4bit_registered' (0#1) [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/cla4_registered_top.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'cla_4bit_registered_tb' (0#1) [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:3]
+WARNING: [Synth 8-3848] Net clk in module/entity cla_4bit_registered_tb does not have driver. [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:5]
+WARNING: [Synth 8-3848] Net A in module/entity cla_4bit_registered_tb does not have driver. [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:6]
+WARNING: [Synth 8-3848] Net B in module/entity cla_4bit_registered_tb does not have driver. [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:7]
+WARNING: [Synth 8-3848] Net cin in module/entity cla_4bit_registered_tb does not have driver. [C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.srcs/sources_1/imports/project/seq_cla_tb.v:8]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:25 ; elapsed = 00:00:29 . Memory (MB): peak = 1329.891 ; gain = 731.477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:28 ; elapsed = 00:00:32 . Memory (MB): peak = 1329.891 ; gain = 731.477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7s50csga324-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:28 ; elapsed = 00:00:32 . Memory (MB): peak = 1329.891 ; gain = 731.477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:29 ; elapsed = 00:00:33 . Memory (MB): peak = 1329.891 ; gain = 731.477
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---XORs : 
+	   2 Input      1 Bit         XORs := 8     
++---Registers : 
+	                1 Bit    Registers := 13    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 120 (col length:60)
+BRAMs: 150 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:41 ; elapsed = 00:00:49 . Memory (MB): peak = 1453.609 ; gain = 855.195
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:41 ; elapsed = 00:00:50 . Memory (MB): peak = 1478.484 ; gain = 880.070
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:41 ; elapsed = 00:00:50 . Memory (MB): peak = 1478.484 ; gain = 880.070
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:59 ; elapsed = 00:01:08 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:59 ; elapsed = 00:01:08 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:59 ; elapsed = 00:01:08 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:59 ; elapsed = 00:01:08 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:59 ; elapsed = 00:01:08 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:59 ; elapsed = 00:01:08 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++-+-----+------+
+| |Cell |Count |
++-+-----+------+
++-+-----+------+
+
+Report Instance Areas: 
++------+---------+-------+------+
+|      |Instance |Module |Cells |
++------+---------+-------+------+
+|1     |top      |       |     0|
++------+---------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:59 ; elapsed = 00:01:08 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 8 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:59 ; elapsed = 00:01:09 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+Synthesis Optimization Complete : Time (s): cpu = 00:00:59 ; elapsed = 00:01:09 . Memory (MB): peak = 1739.117 ; gain = 1140.703
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1740.109 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1862.605 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 201ddf73
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+18 Infos, 8 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:06 ; elapsed = 00:01:18 . Memory (MB): peak = 1863.641 ; gain = 1272.164
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Deekshita/Documents/iiith/VLSI_design/project/project_1/project_1.runs/synth_1/cla_4bit_registered_tb.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file cla_4bit_registered_tb_utilization_synth.rpt -pb cla_4bit_registered_tb_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Nov 18 02:29:50 2026...

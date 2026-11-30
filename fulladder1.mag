@@ -1,0 +1,109 @@
+magic
+tech scmos
+timestamp 1794037374
+<< metal1 >>
+rect -69 467 -60 514
+rect -69 96 -60 457
+rect -1 437 229 447
+rect 307 437 391 447
+rect 480 437 564 447
+rect 614 438 829 447
+rect -1 224 9 437
+rect 473 389 541 397
+rect 628 396 638 397
+rect 628 389 837 396
+rect 296 335 457 345
+rect 480 335 845 345
+rect 302 233 403 237
+rect 282 230 404 233
+rect 302 226 403 230
+rect -69 85 -13 96
+rect 781 -13 791 335
+<< m2contact >>
+rect -69 457 -59 467
+rect 205 389 215 397
+rect 310 389 318 397
+rect 380 389 387 397
+rect 374 83 379 88
+rect 780 -25 792 -13
+<< metal2 >>
+rect 205 466 215 468
+rect -59 457 215 466
+rect 205 397 215 457
+rect 310 397 318 398
+rect 310 340 318 389
+rect 359 397 365 513
+rect 359 389 380 397
+rect 359 88 365 389
+rect 601 157 827 166
+rect 601 95 610 157
+rect 359 83 374 88
+rect 391 -13 400 2
+rect 295 -24 400 -13
+rect 676 -25 780 -13
+<< m123contact >>
+rect 258 393 266 400
+rect 434 393 441 400
+rect 584 393 591 400
+<< metal3 >>
+rect 258 465 266 466
+rect 332 465 340 514
+rect 258 457 340 465
+rect 258 400 266 457
+rect 332 92 340 457
+rect 434 320 441 393
+rect 434 290 441 311
+rect 584 310 591 393
+rect 434 282 739 290
+rect 317 85 340 92
+rect 732 83 739 282
+rect 707 77 739 83
+<< m234contact >>
+rect 310 331 318 340
+rect 213 95 221 104
+rect 434 311 441 320
+<< metal4 >>
+rect 318 331 471 340
+rect 213 311 434 320
+rect 463 317 471 331
+rect 213 104 222 311
+rect 463 310 591 317
+rect 221 95 222 104
+use xor2  X_S
+timestamp 1794036859
+transform 1 0 439 0 1 172
+box -65 -196 274 65
+use xor2  X_P
+timestamp 1794036859
+transform 1 0 49 0 1 172
+box -65 -196 274 65
+use nand2  N_GC
+timestamp 1793033825
+transform 1 0 216 0 1 404
+box -6 -69 99 43
+use nand2  N_K
+timestamp 1793033825
+transform 1 0 386 0 1 404
+box -6 -69 99 43
+use nand2  N_COUT
+timestamp 1793033825
+transform 1 0 536 0 1 404
+box -6 -69 99 43
+<< labels >>
+rlabel metal1 349 230 349 230 1 vdd
+rlabel metal1 786 298 786 298 1 gnd
+rlabel metal3 337 506 337 506 1 B
+rlabel metal1 -65 489 -65 489 3 A
+rlabel metal2 362 504 362 504 1 cin
+rlabel metal1 513 394 513 394 1 k
+rlabel metal4 391 315 391 315 1 P
+rlabel metal2 312 366 312 366 1 G_c
+rlabel metal3 436 350 436 350 1 P
+rlabel metal4 556 313 556 313 1 G_c
+rlabel metal3 586 349 586 349 1 G_c
+rlabel metal2 77 461 77 461 1 A
+rlabel metal2 736 162 736 162 1 S
+rlabel metal1 832 393 832 393 7 cout
+rlabel metal1 831 341 831 341 1 gnd
+rlabel metal1 815 442 815 442 1 vdd
+<< end >>

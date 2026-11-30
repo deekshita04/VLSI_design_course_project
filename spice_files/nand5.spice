@@ -1,0 +1,41 @@
+* SPICE3 file created from nand5.ext - technology: scmos
+
+.include TSMC_180nm.txt
+.param SUPPLY = 1.8
+.option scale=0.09u
+
+Vdd vdd gnd 'SUPPLY'
+
+Va a gnd PULSE(0 1.8 1ns  0.05ns 0.05ns 0.90ns 2ns)
+Vb b gnd PULSE(0 1.8 2ns  0.05ns 0.05ns 1.90ns 4ns)
+Vc c gnd PULSE(0 1.8 4ns  0.05ns 0.05ns 3.90ns 8ns)
+Vd d gnd PULSE(0 1.8 8ns  0.05ns 0.05ns 7.90ns 16ns)
+Ve e gnd PULSE(0 1.8 16ns  0.05ns 0.05ns 15.90ns 32ns)
+
+M1000 y d Vdd w_50_0# CMOSP w=20 l=2
++  ad=1100 pd=310 as=1100 ps=310
+M1001 y c Vdd w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1002 y a x0 Gnd CMOSN w=50 l=2
++  ad=550 pd=122 as=1100 ps=244
+M1003 x2 c x1 Gnd CMOSN w=50 l=2
++  ad=1100 pd=244 as=1100 ps=244
+M1004 gnd e x3 Gnd CMOSN w=50 l=2
++  ad=550 pd=122 as=1100 ps=244
+M1005 y a Vdd w_n110_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 y b Vdd w_n60_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 y e Vdd w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 x1 b x0 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 x3 d x2 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+
+.tran 0.01ns 33ns
+
+.control
+run
+plot v(a) v(b) v(c) v(d) v(e) v(y)
+.endc

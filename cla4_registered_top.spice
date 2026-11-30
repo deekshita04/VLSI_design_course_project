@@ -1,0 +1,1191 @@
+* SPICE3 file created from cla4_registered_top.ext - technology: scmos
+
+.include TSMC_180nm.txt
+// length = 2*lambda 
+
+.param SUPPLY = 1.8
+.global gnd vdd
+
+Vdd vdd gnd 'SUPPLY'
+va0 A0 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va1 A1 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va2 A2 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va3 A3 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+//PULSE(0 1.8 5ns   0.05ns 0.05ns 4.95ns   10ns)
+//PULSE(0 1.8 10ns  0.05ns 0.05ns 9.95ns   20ns)
+//PULSE(0 1.8 20ns  0.05ns 0.05ns 19.95ns  40ns)
+//PULSE(0 1.8 40ns  0.05ns 0.05ns 39.95ns  80ns)
+
+
+vb0 B0 gnd 0V
+vb1 B1 gnd 0V
+vb2 B2 gnd 0V
+vb3 B3 gnd 0V
+//PULSE(0 1.8 80ns   0.05ns 0.05ns 79.95ns   160ns)
+//PULSE(0 1.8 160ns  0.05ns 0.05ns 159.95ns  320ns)
+//PULSE(0 1.8 320ns  0.05ns 0.05ns 319.95ns  640ns)
+//PULSE(0 1.8 640ns  0.05ns 0.05ns 639.95ns 1280ns)
+
+vcin cin gnd 1.8V
+vclk clock gnd PULSE(0V 1.8V 1ns 0.1ns 0.1ns 2ns 4ns)
+.option scale=0.09u
+
+M1000 CLA4/k21 CLA4/P2 vdd CLA4/nand2_6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=68800 ps=16992
+M1001 CLA4/k21 CLA4/g1 CLA4/nand2_6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1002 CLA4/k21 CLA4/g1 vdd CLA4/nand2_6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 gnd CLA4/P2 CLA4/nand2_6/x Gnd CMOSN w=20 l=2
++  ad=34320 pd=8786 as=0 ps=0
+M1004 CLA4/G_c3 CLA4/A3 vdd CLA4/nand2_7/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1005 CLA4/G_c3 CLA4/B3 CLA4/nand2_7/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1006 CLA4/G_c3 CLA4/B3 vdd CLA4/nand2_7/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 gnd CLA4/A3 CLA4/nand2_7/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 CLA4/k31 CLA4/P3 vdd CLA4/nand2_8/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1009 CLA4/k31 CLA4/G2 CLA4/nand2_8/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1010 CLA4/k31 CLA4/G2 vdd CLA4/nand2_8/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 gnd CLA4/P3 CLA4/nand2_8/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 CLA4/G0 CLA4/G_c0 vdd CLA4/inverter_0/w_0_0# CMOSP w=20 l=2
++  ad=220 pd=62 as=0 ps=0
+M1013 CLA4/G0 CLA4/G_c0 gnd Gnd CMOSN w=10 l=2
++  ad=110 pd=42 as=0 ps=0
+M1014 CLA4/g1 CLA4/G_c1 vdd CLA4/inverter_1/w_0_0# CMOSP w=20 l=2
++  ad=220 pd=62 as=0 ps=0
+M1015 CLA4/g1 CLA4/G_c1 gnd Gnd CMOSN w=10 l=2
++  ad=110 pd=42 as=0 ps=0
+M1016 CLA4/xor2_0/a_bar CLA4/A0 vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1017 vdd CLA4/B0 CLA4/xor2_0/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1018 CLA4/xor2_0/a_bar CLA4/A0 gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1019 CLA4/xor2_0/a_34_n53# CLA4/xor2_0/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1020 vdd CLA4/A0 CLA4/xor2_0/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1021 gnd CLA4/B0 CLA4/xor2_0/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1022 CLA4/P0 CLA4/xor2_0/b_bar CLA4/xor2_0/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1023 CLA4/xor2_0/a_34_n147# CLA4/xor2_0/a_bar CLA4/P0 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1024 CLA4/P0 CLA4/B0 CLA4/xor2_0/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1025 CLA4/xor2_0/a_34_n147# CLA4/A0 gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1026 gnd CLA4/xor2_0/b_bar CLA4/xor2_0/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1027 CLA4/xor2_0/a_34_n53# CLA4/B0 CLA4/P0 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1028 CLA4/G2 CLA4/G_c2 vdd CLA4/inverter_2/w_0_0# CMOSP w=20 l=2
++  ad=220 pd=62 as=0 ps=0
+M1029 CLA4/G2 CLA4/G_c2 gnd Gnd CMOSN w=10 l=2
++  ad=110 pd=42 as=0 ps=0
+M1030 CLA4/xor2_1/a_bar cin vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1031 vdd CLA4/P0 CLA4/xor2_1/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1032 CLA4/xor2_1/a_bar cin gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1033 CLA4/xor2_1/a_34_n53# CLA4/xor2_1/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1034 vdd cin CLA4/xor2_1/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1035 gnd CLA4/P0 CLA4/xor2_1/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1036 CLA4/S0 CLA4/xor2_1/b_bar CLA4/xor2_1/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1037 CLA4/xor2_1/a_34_n147# CLA4/xor2_1/a_bar CLA4/S0 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1038 CLA4/S0 CLA4/P0 CLA4/xor2_1/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1039 CLA4/xor2_1/a_34_n147# cin gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1040 gnd CLA4/xor2_1/b_bar CLA4/xor2_1/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1041 CLA4/xor2_1/a_34_n53# CLA4/P0 CLA4/S0 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1042 CLA4/xor2_2/a_bar CLA4/A1 vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1043 vdd CLA4/B1 CLA4/xor2_2/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1044 CLA4/xor2_2/a_bar CLA4/A1 gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1045 CLA4/xor2_2/a_34_n53# CLA4/xor2_2/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1046 vdd CLA4/A1 CLA4/xor2_2/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1047 gnd CLA4/B1 CLA4/xor2_2/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1048 CLA4/P1 CLA4/xor2_2/b_bar CLA4/xor2_2/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1049 CLA4/xor2_2/a_34_n147# CLA4/xor2_2/a_bar CLA4/P1 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1050 CLA4/P1 CLA4/B1 CLA4/xor2_2/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1051 CLA4/xor2_2/a_34_n147# CLA4/A1 gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1052 gnd CLA4/xor2_2/b_bar CLA4/xor2_2/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1053 CLA4/xor2_2/a_34_n53# CLA4/B1 CLA4/P1 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1054 CLA4/k34 CLA4/P0 vdd CLA4/nand5_0/w_50_0# CMOSP w=20 l=2
++  ad=1100 pd=310 as=0 ps=0
+M1055 CLA4/k34 CLA4/P1 vdd CLA4/nand5_0/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1056 CLA4/k34 CLA4/P3 CLA4/nand5_0/x0 Gnd CMOSN w=50 l=2
++  ad=550 pd=122 as=1100 ps=244
+M1057 CLA4/nand5_0/x2 CLA4/P1 CLA4/nand5_0/x1 Gnd CMOSN w=50 l=2
++  ad=1100 pd=244 as=1100 ps=244
+M1058 gnd cin CLA4/nand5_0/x3 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=1100 ps=244
+M1059 CLA4/k34 CLA4/P3 vdd CLA4/nand5_0/w_n110_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1060 CLA4/k34 CLA4/P2 vdd CLA4/nand5_0/w_n60_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1061 CLA4/k34 cin vdd CLA4/nand5_0/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1062 CLA4/nand5_0/x1 CLA4/P2 CLA4/nand5_0/x0 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+M1063 CLA4/nand5_0/x3 CLA4/P0 CLA4/nand5_0/x2 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+M1064 CLA4/xor2_3/a_bar CLA4/P1 vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1065 vdd CLA4/C1 CLA4/xor2_3/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1066 CLA4/xor2_3/a_bar CLA4/P1 gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1067 CLA4/xor2_3/a_34_n53# CLA4/xor2_3/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1068 vdd CLA4/P1 CLA4/xor2_3/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1069 gnd CLA4/C1 CLA4/xor2_3/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1070 CLA4/S1 CLA4/xor2_3/b_bar CLA4/xor2_3/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1071 CLA4/xor2_3/a_34_n147# CLA4/xor2_3/a_bar CLA4/S1 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1072 CLA4/S1 CLA4/C1 CLA4/xor2_3/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1073 CLA4/xor2_3/a_34_n147# CLA4/P1 gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1074 gnd CLA4/xor2_3/b_bar CLA4/xor2_3/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1075 CLA4/xor2_3/a_34_n53# CLA4/C1 CLA4/S1 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1076 CLA4/C4 CLA4/k31 vdd CLA4/nand5_1/w_50_0# CMOSP w=20 l=2
++  ad=1100 pd=310 as=0 ps=0
+M1077 CLA4/C4 CLA4/k32 vdd CLA4/nand5_1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1078 CLA4/C4 CLA4/k34 CLA4/nand5_1/x0 Gnd CMOSN w=50 l=2
++  ad=550 pd=122 as=1100 ps=244
+M1079 CLA4/nand5_1/x2 CLA4/k32 CLA4/nand5_1/x1 Gnd CMOSN w=50 l=2
++  ad=1100 pd=244 as=1100 ps=244
+M1080 gnd CLA4/G_c3 CLA4/nand5_1/x3 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=1100 ps=244
+M1081 CLA4/C4 CLA4/k34 vdd CLA4/nand5_1/w_n110_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1082 CLA4/C4 CLA4/k33 vdd CLA4/nand5_1/w_n60_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1083 CLA4/C4 CLA4/G_c3 vdd CLA4/nand5_1/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1084 CLA4/nand5_1/x1 CLA4/k33 CLA4/nand5_1/x0 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+M1085 CLA4/nand5_1/x3 CLA4/k31 CLA4/nand5_1/x2 Gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+M1086 CLA4/xor2_4/a_bar CLA4/A2 vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1087 vdd CLA4/B2 CLA4/xor2_4/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1088 CLA4/xor2_4/a_bar CLA4/A2 gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1089 CLA4/xor2_4/a_34_n53# CLA4/xor2_4/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1090 vdd CLA4/A2 CLA4/xor2_4/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1091 gnd CLA4/B2 CLA4/xor2_4/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1092 CLA4/P2 CLA4/xor2_4/b_bar CLA4/xor2_4/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1093 CLA4/xor2_4/a_34_n147# CLA4/xor2_4/a_bar CLA4/P2 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1094 CLA4/P2 CLA4/B2 CLA4/xor2_4/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1095 CLA4/xor2_4/a_34_n147# CLA4/A2 gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1096 gnd CLA4/xor2_4/b_bar CLA4/xor2_4/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1097 CLA4/xor2_4/a_34_n53# CLA4/B2 CLA4/P2 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1098 CLA4/xor2_6/a_bar CLA4/A3 vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1099 vdd CLA4/B3 CLA4/xor2_6/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1100 CLA4/xor2_6/a_bar CLA4/A3 gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1101 CLA4/xor2_6/a_34_n53# CLA4/xor2_6/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1102 vdd CLA4/A3 CLA4/xor2_6/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1103 gnd CLA4/B3 CLA4/xor2_6/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1104 CLA4/P3 CLA4/xor2_6/b_bar CLA4/xor2_6/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1105 CLA4/xor2_6/a_34_n147# CLA4/xor2_6/a_bar CLA4/P3 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1106 CLA4/P3 CLA4/B3 CLA4/xor2_6/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1107 CLA4/xor2_6/a_34_n147# CLA4/A3 gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1108 gnd CLA4/xor2_6/b_bar CLA4/xor2_6/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1109 CLA4/xor2_6/a_34_n53# CLA4/B3 CLA4/P3 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1110 CLA4/xor2_5/a_bar CLA4/P2 vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1111 vdd CLA4/C2 CLA4/xor2_5/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1112 CLA4/xor2_5/a_bar CLA4/P2 gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1113 CLA4/xor2_5/a_34_n53# CLA4/xor2_5/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1114 vdd CLA4/P2 CLA4/xor2_5/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1115 gnd CLA4/C2 CLA4/xor2_5/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1116 CLA4/S2 CLA4/xor2_5/b_bar CLA4/xor2_5/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1117 CLA4/xor2_5/a_34_n147# CLA4/xor2_5/a_bar CLA4/S2 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1118 CLA4/S2 CLA4/C2 CLA4/xor2_5/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1119 CLA4/xor2_5/a_34_n147# CLA4/P2 gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1120 gnd CLA4/xor2_5/b_bar CLA4/xor2_5/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1121 CLA4/xor2_5/a_34_n53# CLA4/C2 CLA4/S2 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1122 CLA4/xor2_7/a_bar CLA4/P3 vdd vdd CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1123 vdd CLA4/C3 CLA4/xor2_7/b_bar vdd CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1124 CLA4/xor2_7/a_bar CLA4/P3 gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1125 CLA4/xor2_7/a_34_n53# CLA4/xor2_7/a_bar vdd vdd CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1126 vdd CLA4/P3 CLA4/xor2_7/a_87_n53# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1127 gnd CLA4/C3 CLA4/xor2_7/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1128 CLA4/S3 CLA4/xor2_7/b_bar CLA4/xor2_7/a_87_n53# vdd CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1129 CLA4/xor2_7/a_34_n147# CLA4/xor2_7/a_bar CLA4/S3 Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1130 CLA4/S3 CLA4/C3 CLA4/xor2_7/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1131 CLA4/xor2_7/a_34_n147# CLA4/P3 gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1132 gnd CLA4/xor2_7/b_bar CLA4/xor2_7/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1133 CLA4/xor2_7/a_34_n53# CLA4/C3 CLA4/S3 vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1134 CLA4/k12 CLA4/P1 vdd CLA4/nand3_0/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1135 CLA4/k12 CLA4/P0 vdd CLA4/nand3_0/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1136 CLA4/nand3_0/x1 CLA4/P1 CLA4/nand3_0/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1137 CLA4/k12 cin vdd CLA4/nand3_0/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1138 CLA4/k12 CLA4/P0 CLA4/nand3_0/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1139 gnd cin CLA4/nand3_0/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1140 CLA4/C2 CLA4/k11 vdd CLA4/nand3_1/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1141 CLA4/C2 CLA4/k12 vdd CLA4/nand3_1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1142 CLA4/nand3_1/x1 CLA4/k11 CLA4/nand3_1/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1143 CLA4/C2 CLA4/G_c1 vdd CLA4/nand3_1/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1144 CLA4/C2 CLA4/k12 CLA4/nand3_1/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1145 gnd CLA4/G_c1 CLA4/nand3_1/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1146 CLA4/k22 CLA4/P1 vdd CLA4/nand3_2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1147 CLA4/k22 CLA4/P2 vdd CLA4/nand3_2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1148 CLA4/nand3_2/x1 CLA4/P1 CLA4/nand3_2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1149 CLA4/k22 CLA4/G0 vdd CLA4/nand3_2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1150 CLA4/k22 CLA4/P2 CLA4/nand3_2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1151 gnd CLA4/G0 CLA4/nand3_2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1152 CLA4/k32 CLA4/P2 vdd CLA4/nand3_3/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1153 CLA4/k32 CLA4/P3 vdd CLA4/nand3_3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1154 CLA4/nand3_3/x1 CLA4/P2 CLA4/nand3_3/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1155 CLA4/k32 CLA4/g1 vdd CLA4/nand3_3/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1156 CLA4/k32 CLA4/P3 CLA4/nand3_3/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1157 gnd CLA4/g1 CLA4/nand3_3/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1158 CLA4/k23 CLA4/P2 CLA4/nand4_0/x0 Gnd CMOSN w=40 l=2
++  ad=440 pd=102 as=880 ps=204
+M1159 CLA4/nand4_0/x2 cin CLA4/nand4_0/x1 Gnd CMOSN w=40 l=2
++  ad=880 pd=204 as=880 ps=204
+M1160 CLA4/k23 cin vdd CLA4/nand4_0/w_50_0# CMOSP w=20 l=2
++  ad=880 pd=248 as=0 ps=0
+M1161 CLA4/k23 CLA4/P0 vdd CLA4/nand4_0/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1162 CLA4/k23 CLA4/P2 vdd CLA4/nand4_0/w_n60_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1163 CLA4/nand4_0/x1 CLA4/P0 CLA4/nand4_0/x0 Gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1164 CLA4/k23 CLA4/P1 vdd CLA4/nand4_0/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1165 gnd CLA4/P1 CLA4/nand4_0/x2 Gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1166 CLA4/C3 CLA4/k23 CLA4/nand4_1/x0 Gnd CMOSN w=40 l=2
++  ad=440 pd=102 as=880 ps=204
+M1167 CLA4/nand4_1/x2 CLA4/k22 CLA4/nand4_1/x1 Gnd CMOSN w=40 l=2
++  ad=880 pd=204 as=880 ps=204
+M1168 CLA4/C3 CLA4/k22 vdd CLA4/nand4_1/w_50_0# CMOSP w=20 l=2
++  ad=880 pd=248 as=0 ps=0
+M1169 CLA4/C3 CLA4/G_c2 vdd CLA4/nand4_1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1170 CLA4/C3 CLA4/k23 vdd CLA4/nand4_1/w_n60_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1171 CLA4/nand4_1/x1 CLA4/G_c2 CLA4/nand4_1/x0 Gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1172 CLA4/C3 CLA4/k21 vdd CLA4/nand4_1/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1173 gnd CLA4/k21 CLA4/nand4_1/x2 Gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1174 CLA4/k33 CLA4/P3 CLA4/nand4_2/x0 Gnd CMOSN w=40 l=2
++  ad=440 pd=102 as=880 ps=204
+M1175 CLA4/nand4_2/x2 CLA4/P1 CLA4/nand4_2/x1 Gnd CMOSN w=40 l=2
++  ad=880 pd=204 as=880 ps=204
+M1176 CLA4/k33 CLA4/P1 vdd CLA4/nand4_2/w_50_0# CMOSP w=20 l=2
++  ad=880 pd=248 as=0 ps=0
+M1177 CLA4/k33 CLA4/P2 vdd CLA4/nand4_2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1178 CLA4/k33 CLA4/P3 vdd CLA4/nand4_2/w_n60_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1179 CLA4/nand4_2/x1 CLA4/P2 CLA4/nand4_2/x0 Gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1180 CLA4/k33 CLA4/G0 vdd CLA4/nand4_2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1181 gnd CLA4/G0 CLA4/nand4_2/x2 Gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1182 CLA4/G_c0 CLA4/A0 vdd CLA4/nand2_0/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1183 CLA4/G_c0 CLA4/B0 CLA4/nand2_0/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1184 CLA4/G_c0 CLA4/B0 vdd CLA4/nand2_0/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1185 gnd CLA4/A0 CLA4/nand2_0/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1186 CLA4/C1 CLA4/G_c0 vdd CLA4/nand2_2/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1187 CLA4/C1 CLA4/K0 CLA4/nand2_2/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1188 CLA4/C1 CLA4/K0 vdd CLA4/nand2_2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1189 gnd CLA4/G_c0 CLA4/nand2_2/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1190 CLA4/K0 cin vdd CLA4/nand2_1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1191 CLA4/K0 CLA4/P0 CLA4/nand2_1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1192 CLA4/K0 CLA4/P0 vdd CLA4/nand2_1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1193 gnd cin CLA4/nand2_1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1194 CLA4/G_c1 CLA4/A1 vdd CLA4/nand2_3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1195 CLA4/G_c1 CLA4/B1 CLA4/nand2_3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1196 CLA4/G_c1 CLA4/B1 vdd CLA4/nand2_3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1197 gnd CLA4/A1 CLA4/nand2_3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1198 CLA4/k11 CLA4/P1 vdd CLA4/nand2_4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1199 CLA4/k11 CLA4/G0 CLA4/nand2_4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1200 CLA4/k11 CLA4/G0 vdd CLA4/nand2_4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1201 gnd CLA4/P1 CLA4/nand2_4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1202 CLA4/G_c2 CLA4/A2 vdd CLA4/nand2_5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1203 CLA4/G_c2 CLA4/B2 CLA4/nand2_5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1204 CLA4/G_c2 CLA4/B2 vdd CLA4/nand2_5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1205 gnd CLA4/A2 CLA4/nand2_5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1206 DFF_B0/B clock vdd DFF_B0/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1207 DFF_B0/B DFF_B0/A DFF_B0/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1208 DFF_B0/B DFF_B0/A vdd DFF_B0/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1209 gnd clock DFF_B0/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1210 DFF_B0/D DFF_B0/C vdd DFF_B0/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1211 DFF_B0/D B0 DFF_B0/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1212 DFF_B0/D B0 vdd DFF_B0/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1213 gnd DFF_B0/C DFF_B0/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1214 DFF_B0/C DFF_B0/B vdd DFF_B0/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1215 DFF_B0/C DFF_B0/D vdd DFF_B0/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1216 DFF_B0/x2/x1 DFF_B0/B DFF_B0/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1217 DFF_B0/C clock vdd DFF_B0/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1218 DFF_B0/C DFF_B0/D DFF_B0/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1219 gnd clock DFF_B0/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1220 DFF_B0/A DFF_B0/B vdd DFF_B0/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1221 DFF_B0/A DFF_B0/D DFF_B0/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1222 DFF_B0/A DFF_B0/D vdd DFF_B0/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1223 gnd DFF_B0/B DFF_B0/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1224 CLA4/B0 DFF_B0/x6/y vdd DFF_B0/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1225 CLA4/B0 DFF_B0/B DFF_B0/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1226 CLA4/B0 DFF_B0/B vdd DFF_B0/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1227 gnd DFF_B0/x6/y DFF_B0/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1228 DFF_B0/x6/y CLA4/B0 vdd DFF_B0/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1229 DFF_B0/x6/y DFF_B0/C DFF_B0/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1230 DFF_B0/x6/y DFF_B0/C vdd DFF_B0/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1231 gnd CLA4/B0 DFF_B0/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1232 DFF_B1/B clock vdd DFF_B1/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1233 DFF_B1/B DFF_B1/A DFF_B1/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1234 DFF_B1/B DFF_B1/A vdd DFF_B1/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1235 gnd clock DFF_B1/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1236 DFF_B1/D DFF_B1/C vdd DFF_B1/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1237 DFF_B1/D B1 DFF_B1/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1238 DFF_B1/D B1 vdd DFF_B1/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1239 gnd DFF_B1/C DFF_B1/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1240 DFF_B1/C DFF_B1/B vdd DFF_B1/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1241 DFF_B1/C DFF_B1/D vdd DFF_B1/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1242 DFF_B1/x2/x1 DFF_B1/B DFF_B1/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1243 DFF_B1/C clock vdd DFF_B1/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1244 DFF_B1/C DFF_B1/D DFF_B1/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1245 gnd clock DFF_B1/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1246 DFF_B1/A DFF_B1/B vdd DFF_B1/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1247 DFF_B1/A DFF_B1/D DFF_B1/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1248 DFF_B1/A DFF_B1/D vdd DFF_B1/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1249 gnd DFF_B1/B DFF_B1/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1250 CLA4/B1 DFF_B1/x6/y vdd DFF_B1/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1251 CLA4/B1 DFF_B1/B DFF_B1/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1252 CLA4/B1 DFF_B1/B vdd DFF_B1/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1253 gnd DFF_B1/x6/y DFF_B1/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1254 DFF_B1/x6/y CLA4/B1 vdd DFF_B1/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1255 DFF_B1/x6/y DFF_B1/C DFF_B1/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1256 DFF_B1/x6/y DFF_B1/C vdd DFF_B1/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1257 gnd CLA4/B1 DFF_B1/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1258 DFF_A0/B clock vdd DFF_A0/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1259 DFF_A0/B DFF_A0/A DFF_A0/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1260 DFF_A0/B DFF_A0/A vdd DFF_A0/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1261 gnd clock DFF_A0/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1262 DFF_A0/D DFF_A0/C vdd DFF_A0/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1263 DFF_A0/D A0 DFF_A0/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1264 DFF_A0/D A0 vdd DFF_A0/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1265 gnd DFF_A0/C DFF_A0/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1266 DFF_A0/C DFF_A0/B vdd DFF_A0/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1267 DFF_A0/C DFF_A0/D vdd DFF_A0/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1268 DFF_A0/x2/x1 DFF_A0/B DFF_A0/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1269 DFF_A0/C clock vdd DFF_A0/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1270 DFF_A0/C DFF_A0/D DFF_A0/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1271 gnd clock DFF_A0/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1272 DFF_A0/A DFF_A0/B vdd DFF_A0/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1273 DFF_A0/A DFF_A0/D DFF_A0/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1274 DFF_A0/A DFF_A0/D vdd DFF_A0/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1275 gnd DFF_A0/B DFF_A0/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1276 CLA4/A0 DFF_A0/x6/y vdd DFF_A0/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1277 CLA4/A0 DFF_A0/B DFF_A0/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1278 CLA4/A0 DFF_A0/B vdd DFF_A0/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1279 gnd DFF_A0/x6/y DFF_A0/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1280 DFF_A0/x6/y CLA4/A0 vdd DFF_A0/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1281 DFF_A0/x6/y DFF_A0/C DFF_A0/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1282 DFF_A0/x6/y DFF_A0/C vdd DFF_A0/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1283 gnd CLA4/A0 DFF_A0/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1284 DFF_B2/B clock vdd DFF_B2/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1285 DFF_B2/B DFF_B2/A DFF_B2/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1286 DFF_B2/B DFF_B2/A vdd DFF_B2/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1287 gnd clock DFF_B2/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1288 DFF_B2/D DFF_B2/C vdd DFF_B2/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1289 DFF_B2/D B2 DFF_B2/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1290 DFF_B2/D B2 vdd DFF_B2/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1291 gnd DFF_B2/C DFF_B2/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1292 DFF_B2/C DFF_B2/B vdd DFF_B2/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1293 DFF_B2/C DFF_B2/D vdd DFF_B2/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1294 DFF_B2/x2/x1 DFF_B2/B DFF_B2/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1295 DFF_B2/C clock vdd DFF_B2/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1296 DFF_B2/C DFF_B2/D DFF_B2/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1297 gnd clock DFF_B2/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1298 DFF_B2/A DFF_B2/B vdd DFF_B2/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1299 DFF_B2/A DFF_B2/D DFF_B2/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1300 DFF_B2/A DFF_B2/D vdd DFF_B2/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1301 gnd DFF_B2/B DFF_B2/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1302 CLA4/B2 DFF_B2/x6/y vdd DFF_B2/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1303 CLA4/B2 DFF_B2/B DFF_B2/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1304 CLA4/B2 DFF_B2/B vdd DFF_B2/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1305 gnd DFF_B2/x6/y DFF_B2/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1306 DFF_B2/x6/y CLA4/B2 vdd DFF_B2/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1307 DFF_B2/x6/y DFF_B2/C DFF_B2/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1308 DFF_B2/x6/y DFF_B2/C vdd DFF_B2/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1309 gnd CLA4/B2 DFF_B2/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1310 DFF_A1/B clock vdd DFF_A1/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1311 DFF_A1/B DFF_A1/A DFF_A1/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1312 DFF_A1/B DFF_A1/A vdd DFF_A1/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1313 gnd clock DFF_A1/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1314 DFF_A1/D DFF_A1/C vdd DFF_A1/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1315 DFF_A1/D A1 DFF_A1/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1316 DFF_A1/D A1 vdd DFF_A1/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1317 gnd DFF_A1/C DFF_A1/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1318 DFF_A1/C DFF_A1/B vdd DFF_A1/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1319 DFF_A1/C DFF_A1/D vdd DFF_A1/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1320 DFF_A1/x2/x1 DFF_A1/B DFF_A1/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1321 DFF_A1/C clock vdd DFF_A1/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1322 DFF_A1/C DFF_A1/D DFF_A1/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1323 gnd clock DFF_A1/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1324 DFF_A1/A DFF_A1/B vdd DFF_A1/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1325 DFF_A1/A DFF_A1/D DFF_A1/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1326 DFF_A1/A DFF_A1/D vdd DFF_A1/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1327 gnd DFF_A1/B DFF_A1/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1328 CLA4/A1 DFF_A1/x6/y vdd DFF_A1/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1329 CLA4/A1 DFF_A1/B DFF_A1/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1330 CLA4/A1 DFF_A1/B vdd DFF_A1/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1331 gnd DFF_A1/x6/y DFF_A1/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1332 DFF_A1/x6/y CLA4/A1 vdd DFF_A1/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1333 DFF_A1/x6/y DFF_A1/C DFF_A1/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1334 DFF_A1/x6/y DFF_A1/C vdd DFF_A1/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1335 gnd CLA4/A1 DFF_A1/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1336 DFF_B3/B clock vdd DFF_B3/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1337 DFF_B3/B DFF_B3/A DFF_B3/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1338 DFF_B3/B DFF_B3/A vdd DFF_B3/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1339 gnd clock DFF_B3/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1340 DFF_B3/D DFF_B3/C vdd DFF_B3/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1341 DFF_B3/D B3 DFF_B3/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1342 DFF_B3/D B3 vdd DFF_B3/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1343 gnd DFF_B3/C DFF_B3/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1344 DFF_B3/C DFF_B3/B vdd DFF_B3/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1345 DFF_B3/C DFF_B3/D vdd DFF_B3/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1346 DFF_B3/x2/x1 DFF_B3/B DFF_B3/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1347 DFF_B3/C clock vdd DFF_B3/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1348 DFF_B3/C DFF_B3/D DFF_B3/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1349 gnd clock DFF_B3/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1350 DFF_B3/A DFF_B3/B vdd DFF_B3/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1351 DFF_B3/A DFF_B3/D DFF_B3/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1352 DFF_B3/A DFF_B3/D vdd DFF_B3/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1353 gnd DFF_B3/B DFF_B3/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1354 CLA4/B3 DFF_B3/x6/y vdd DFF_B3/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1355 CLA4/B3 DFF_B3/B DFF_B3/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1356 CLA4/B3 DFF_B3/B vdd DFF_B3/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1357 gnd DFF_B3/x6/y DFF_B3/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1358 DFF_B3/x6/y CLA4/B3 vdd DFF_B3/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1359 DFF_B3/x6/y DFF_B3/C DFF_B3/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1360 DFF_B3/x6/y DFF_B3/C vdd DFF_B3/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1361 gnd CLA4/B3 DFF_B3/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1362 DFF_A2/B clock vdd DFF_A2/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1363 DFF_A2/B DFF_A2/A DFF_A2/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1364 DFF_A2/B DFF_A2/A vdd DFF_A2/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1365 gnd clock DFF_A2/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1366 DFF_A2/D DFF_A2/C vdd DFF_A2/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1367 DFF_A2/D A2 DFF_A2/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1368 DFF_A2/D A2 vdd DFF_A2/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1369 gnd DFF_A2/C DFF_A2/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1370 DFF_A2/C DFF_A2/B vdd DFF_A2/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1371 DFF_A2/C DFF_A2/D vdd DFF_A2/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1372 DFF_A2/x2/x1 DFF_A2/B DFF_A2/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1373 DFF_A2/C clock vdd DFF_A2/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1374 DFF_A2/C DFF_A2/D DFF_A2/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1375 gnd clock DFF_A2/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1376 DFF_A2/A DFF_A2/B vdd DFF_A2/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1377 DFF_A2/A DFF_A2/D DFF_A2/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1378 DFF_A2/A DFF_A2/D vdd DFF_A2/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1379 gnd DFF_A2/B DFF_A2/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1380 CLA4/A2 DFF_A2/x6/y vdd DFF_A2/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1381 CLA4/A2 DFF_A2/B DFF_A2/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1382 CLA4/A2 DFF_A2/B vdd DFF_A2/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1383 gnd DFF_A2/x6/y DFF_A2/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1384 DFF_A2/x6/y CLA4/A2 vdd DFF_A2/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1385 DFF_A2/x6/y DFF_A2/C DFF_A2/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1386 DFF_A2/x6/y DFF_A2/C vdd DFF_A2/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1387 gnd CLA4/A2 DFF_A2/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1388 DFF_A3/B clock vdd DFF_A3/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1389 DFF_A3/B DFF_A3/A DFF_A3/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1390 DFF_A3/B DFF_A3/A vdd DFF_A3/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1391 gnd clock DFF_A3/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1392 DFF_A3/D DFF_A3/C vdd DFF_A3/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1393 DFF_A3/D A3 DFF_A3/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1394 DFF_A3/D A3 vdd DFF_A3/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1395 gnd DFF_A3/C DFF_A3/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1396 DFF_A3/C DFF_A3/B vdd DFF_A3/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1397 DFF_A3/C DFF_A3/D vdd DFF_A3/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1398 DFF_A3/x2/x1 DFF_A3/B DFF_A3/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1399 DFF_A3/C clock vdd DFF_A3/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1400 DFF_A3/C DFF_A3/D DFF_A3/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1401 gnd clock DFF_A3/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1402 DFF_A3/A DFF_A3/B vdd DFF_A3/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1403 DFF_A3/A DFF_A3/D DFF_A3/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1404 DFF_A3/A DFF_A3/D vdd DFF_A3/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1405 gnd DFF_A3/B DFF_A3/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1406 CLA4/A3 DFF_A3/x6/y vdd DFF_A3/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1407 CLA4/A3 DFF_A3/B DFF_A3/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1408 CLA4/A3 DFF_A3/B vdd DFF_A3/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1409 gnd DFF_A3/x6/y DFF_A3/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1410 DFF_A3/x6/y CLA4/A3 vdd DFF_A3/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1411 DFF_A3/x6/y DFF_A3/C DFF_A3/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1412 DFF_A3/x6/y DFF_A3/C vdd DFF_A3/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1413 gnd CLA4/A3 DFF_A3/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1414 DFF_COUT/B clock vdd DFF_COUT/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1415 DFF_COUT/B DFF_COUT/A DFF_COUT/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1416 DFF_COUT/B DFF_COUT/A vdd DFF_COUT/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1417 gnd clock DFF_COUT/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1418 DFF_COUT/D DFF_COUT/C vdd DFF_COUT/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1419 DFF_COUT/D CLA4/C4 DFF_COUT/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1420 DFF_COUT/D CLA4/C4 vdd DFF_COUT/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1421 gnd DFF_COUT/C DFF_COUT/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1422 DFF_COUT/C DFF_COUT/B vdd DFF_COUT/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1423 DFF_COUT/C DFF_COUT/D vdd DFF_COUT/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1424 DFF_COUT/x2/x1 DFF_COUT/B DFF_COUT/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1425 DFF_COUT/C clock vdd DFF_COUT/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1426 DFF_COUT/C DFF_COUT/D DFF_COUT/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1427 gnd clock DFF_COUT/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1428 DFF_COUT/A DFF_COUT/B vdd DFF_COUT/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1429 DFF_COUT/A DFF_COUT/D DFF_COUT/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1430 DFF_COUT/A DFF_COUT/D vdd DFF_COUT/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1431 gnd DFF_COUT/B DFF_COUT/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1432 cout DFF_COUT/x6/y vdd DFF_COUT/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1433 cout DFF_COUT/B DFF_COUT/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1434 cout DFF_COUT/B vdd DFF_COUT/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1435 gnd DFF_COUT/x6/y DFF_COUT/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1436 DFF_COUT/x6/y cout vdd DFF_COUT/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1437 DFF_COUT/x6/y DFF_COUT/C DFF_COUT/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1438 DFF_COUT/x6/y DFF_COUT/C vdd DFF_COUT/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1439 gnd cout DFF_COUT/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1440 DFF_S0/B clock vdd DFF_S0/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1441 DFF_S0/B DFF_S0/A DFF_S0/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1442 DFF_S0/B DFF_S0/A vdd DFF_S0/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1443 gnd clock DFF_S0/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1444 DFF_S0/D DFF_S0/C vdd DFF_S0/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1445 DFF_S0/D CLA4/S0 DFF_S0/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1446 DFF_S0/D CLA4/S0 vdd DFF_S0/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1447 gnd DFF_S0/C DFF_S0/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1448 DFF_S0/C DFF_S0/B vdd DFF_S0/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1449 DFF_S0/C DFF_S0/D vdd DFF_S0/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1450 DFF_S0/x2/x1 DFF_S0/B DFF_S0/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1451 DFF_S0/C clock vdd DFF_S0/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1452 DFF_S0/C DFF_S0/D DFF_S0/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1453 gnd clock DFF_S0/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1454 DFF_S0/A DFF_S0/B vdd DFF_S0/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1455 DFF_S0/A DFF_S0/D DFF_S0/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1456 DFF_S0/A DFF_S0/D vdd DFF_S0/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1457 gnd DFF_S0/B DFF_S0/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1458 S0_out DFF_S0/x6/y vdd DFF_S0/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1459 S0_out DFF_S0/B DFF_S0/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1460 S0_out DFF_S0/B vdd DFF_S0/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1461 gnd DFF_S0/x6/y DFF_S0/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1462 DFF_S0/x6/y S0_out vdd DFF_S0/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1463 DFF_S0/x6/y DFF_S0/C DFF_S0/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1464 DFF_S0/x6/y DFF_S0/C vdd DFF_S0/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1465 gnd S0_out DFF_S0/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1466 DFF_S1/B clock vdd DFF_S1/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1467 DFF_S1/B DFF_S1/A DFF_S1/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1468 DFF_S1/B DFF_S1/A vdd DFF_S1/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1469 gnd clock DFF_S1/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1470 DFF_S1/D DFF_S1/C vdd DFF_S1/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1471 DFF_S1/D CLA4/S1 DFF_S1/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1472 DFF_S1/D CLA4/S1 vdd DFF_S1/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1473 gnd DFF_S1/C DFF_S1/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1474 DFF_S1/C DFF_S1/B vdd DFF_S1/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1475 DFF_S1/C DFF_S1/D vdd DFF_S1/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1476 DFF_S1/x2/x1 DFF_S1/B DFF_S1/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1477 DFF_S1/C clock vdd DFF_S1/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1478 DFF_S1/C DFF_S1/D DFF_S1/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1479 gnd clock DFF_S1/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1480 DFF_S1/A DFF_S1/B vdd DFF_S1/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1481 DFF_S1/A DFF_S1/D DFF_S1/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1482 DFF_S1/A DFF_S1/D vdd DFF_S1/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1483 gnd DFF_S1/B DFF_S1/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1484 S1_out DFF_S1/x6/y vdd DFF_S1/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1485 S1_out DFF_S1/B DFF_S1/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1486 S1_out DFF_S1/B vdd DFF_S1/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1487 gnd DFF_S1/x6/y DFF_S1/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1488 DFF_S1/x6/y S1_out vdd DFF_S1/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1489 DFF_S1/x6/y DFF_S1/C DFF_S1/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1490 DFF_S1/x6/y DFF_S1/C vdd DFF_S1/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1491 gnd S1_out DFF_S1/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1492 DFF_S2/B clock vdd DFF_S2/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1493 DFF_S2/B DFF_S2/A DFF_S2/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1494 DFF_S2/B DFF_S2/A vdd DFF_S2/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1495 gnd clock DFF_S2/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1496 DFF_S2/D DFF_S2/C vdd DFF_S2/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1497 DFF_S2/D CLA4/S2 DFF_S2/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1498 DFF_S2/D CLA4/S2 vdd DFF_S2/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1499 gnd DFF_S2/C DFF_S2/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1500 DFF_S2/C DFF_S2/B vdd DFF_S2/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1501 DFF_S2/C DFF_S2/D vdd DFF_S2/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1502 DFF_S2/x2/x1 DFF_S2/B DFF_S2/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1503 DFF_S2/C clock vdd DFF_S2/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1504 DFF_S2/C DFF_S2/D DFF_S2/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1505 gnd clock DFF_S2/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1506 DFF_S2/A DFF_S2/B vdd DFF_S2/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1507 DFF_S2/A DFF_S2/D DFF_S2/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1508 DFF_S2/A DFF_S2/D vdd DFF_S2/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1509 gnd DFF_S2/B DFF_S2/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1510 S2_out DFF_S2/x6/y vdd DFF_S2/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1511 S2_out DFF_S2/B DFF_S2/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1512 S2_out DFF_S2/B vdd DFF_S2/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1513 gnd DFF_S2/x6/y DFF_S2/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1514 DFF_S2/x6/y S2_out vdd DFF_S2/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1515 DFF_S2/x6/y DFF_S2/C DFF_S2/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1516 DFF_S2/x6/y DFF_S2/C vdd DFF_S2/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1517 gnd S2_out DFF_S2/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1518 DFF_S3/B clock vdd DFF_S3/x1/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1519 DFF_S3/B DFF_S3/A DFF_S3/x1/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1520 DFF_S3/B DFF_S3/A vdd DFF_S3/x1/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1521 gnd clock DFF_S3/x1/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1522 DFF_S3/D DFF_S3/C vdd DFF_S3/x3/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1523 DFF_S3/D CLA4/S3 DFF_S3/x3/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1524 DFF_S3/D CLA4/S3 vdd DFF_S3/x3/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1525 gnd DFF_S3/C DFF_S3/x3/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1526 DFF_S3/C DFF_S3/B vdd DFF_S3/x2/w_50_0# CMOSP w=20 l=2
++  ad=660 pd=186 as=0 ps=0
+M1527 DFF_S3/C DFF_S3/D vdd DFF_S3/x2/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1528 DFF_S3/x2/x1 DFF_S3/B DFF_S3/x2/x0 Gnd CMOSN w=30 l=2
++  ad=660 pd=164 as=660 ps=164
+M1529 DFF_S3/C clock vdd DFF_S3/x2/w_100_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1530 DFF_S3/C DFF_S3/D DFF_S3/x2/x0 Gnd CMOSN w=30 l=2
++  ad=330 pd=82 as=0 ps=0
+M1531 gnd clock DFF_S3/x2/x1 Gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1532 DFF_S3/A DFF_S3/B vdd DFF_S3/x4/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1533 DFF_S3/A DFF_S3/D DFF_S3/x4/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1534 DFF_S3/A DFF_S3/D vdd DFF_S3/x4/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1535 gnd DFF_S3/B DFF_S3/x4/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1536 S3_out DFF_S3/x6/y vdd DFF_S3/x5/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1537 S3_out DFF_S3/B DFF_S3/x5/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1538 S3_out DFF_S3/B vdd DFF_S3/x5/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1539 gnd DFF_S3/x6/y DFF_S3/x5/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1540 DFF_S3/x6/y S3_out vdd DFF_S3/x6/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1541 DFF_S3/x6/y DFF_S3/C DFF_S3/x6/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1542 DFF_S3/x6/y DFF_S3/C vdd DFF_S3/x6/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1543 gnd S3_out DFF_S3/x6/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 CLA4/P0 vdd 3.44fF
+C1 CLA4/P2 vdd 3.23fF
+C2 vdd clock 9.08fF
+C3 gnd CLA4/A2 2.21fF
+C4 gnd clock 13.59fF
+C5 gnd CLA4/A0 2.24fF
+C6 CLA4/P3 vdd 3.22fF
+C7 vdd gnd 8.95fF
+C8 CLA4/P1 vdd 2.91fF
+C9 cin gnd 3.51fF
+C10 gnd CLA4/A1 2.41fF
+C11 gnd CLA4/A3 2.04fF
+C12 CLA4/P1 gnd 2.32fF
+C13 clock Gnd 49.01fF
+C14 DFF_S3/B Gnd 2.97fF
+C15 DFF_S3/D Gnd 2.04fF
+C16 DFF_S2/B Gnd 2.97fF
+C17 DFF_S2/D Gnd 2.04fF
+C18 DFF_S1/B Gnd 2.97fF
+C19 DFF_S1/D Gnd 2.04fF
+C20 DFF_S0/B Gnd 2.97fF
+C21 DFF_S0/D Gnd 2.04fF
+C22 DFF_COUT/B Gnd 2.97fF
+C23 DFF_COUT/D Gnd 2.04fF
+C24 CLA4/A3 Gnd 4.13fF
+C25 DFF_A3/B Gnd 2.97fF
+C26 DFF_A3/D Gnd 2.04fF
+C27 CLA4/A2 Gnd 10.47fF
+C28 DFF_A2/B Gnd 2.97fF
+C29 DFF_A2/D Gnd 2.04fF
+C30 A2 Gnd 2.02fF
+C31 DFF_B3/B Gnd 2.97fF
+C32 DFF_B3/D Gnd 2.04fF
+C33 B3 Gnd 5.32fF
+C34 CLA4/A1 Gnd 10.65fF
+C35 DFF_A1/B Gnd 2.97fF
+C36 DFF_A1/D Gnd 2.04fF
+C37 DFF_B2/B Gnd 2.97fF
+C38 DFF_B2/D Gnd 2.04fF
+C39 B2 Gnd 10.09fF
+C40 CLA4/A0 Gnd 10.70fF
+C41 DFF_A0/B Gnd 2.97fF
+C42 DFF_A0/D Gnd 2.04fF
+C43 DFF_B1/B Gnd 2.97fF
+C44 DFF_B1/D Gnd 2.04fF
+C45 B1 Gnd 8.63fF
+C46 CLA4/B0 Gnd 3.02fF
+C47 DFF_B0/B Gnd 2.97fF
+C48 DFF_B0/D Gnd 2.04fF
+C49 B0 Gnd 7.10fF
+C50 gnd Gnd 322.17fF
+C51 vdd Gnd 234.55fF
+C52 cin Gnd 59.38fF
+C53 CLA4/P0 Gnd 29.94fF
+C54 CLA4/C1 Gnd 2.11fF
+C55 CLA4/k33 Gnd 2.06fF
+C56 CLA4/C3 Gnd 2.84fF
+C57 CLA4/P3 Gnd 5.94fF
+C58 CLA4/C4 Gnd 3.74fF
+C59 CLA4/S0 Gnd 4.25fF
+C60 CLA4/P2 Gnd 6.77fF
+
+
+.tran 0.01ns 10ns 
+
+.control
+run
+plot V(clock) V(A0) V(S0_out) V(cout)
+//V(S0) V(S1) V(S2) V(S3) V(cout)
+.endc
+

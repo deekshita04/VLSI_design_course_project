@@ -1,0 +1,249 @@
+* SPICE3 file created from fulladder1.ext - technology: scmos
+
+.include TSMC_180nm.txt
+
+.param SUPPLY = 1.8
+.option scale=0.09u
+
+.global gnd vdd
+Vdd vdd gnd {SUPPLY}
+
+* Exhaustive binary-count stimulus.
+* Sample in the middle of each 1 ns vector interval.
+
+M1000 k P vdd N_K/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=6200 ps=1148
+M1001 k cin N_K/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1002 k cin vdd N_K/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 gnd P N_K/x Gnd CMOSN w=20 l=2
++  ad=3080 pd=718 as=0 ps=0
+M1004 cout G_c vdd N_COUT/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1005 cout k N_COUT/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1006 cout k vdd N_COUT/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 gnd G_c N_COUT/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 G_c B vdd N_GC/w_50_0# CMOSP w=20 l=2
++  ad=440 pd=124 as=0 ps=0
+M1009 G_c A N_GC/x Gnd CMOSN w=20 l=2
++  ad=220 pd=62 as=440 ps=124
+M1010 G_c A vdd N_GC/w_0_0# CMOSP w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 gnd B N_GC/x Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 X_P/a_bar A vdd X_P/w_n65_n67# CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1013 vdd B X_P/b_bar X_P/w_225_n59# CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1014 X_P/a_bar A gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1015 X_P/a_34_n53# X_P/a_bar vdd X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1016 vdd A X_P/a_87_n53# X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1017 gnd B X_P/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1018 P X_P/b_bar X_P/a_87_n53# X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1019 X_P/a_34_n147# X_P/a_bar P Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1020 P B X_P/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1021 X_P/a_34_n147# A gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1022 gnd X_P/b_bar X_P/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1023 X_P/a_34_n53# B P X_P/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1024 X_S/a_bar cin vdd X_S/w_n65_n67# CMOSP w=20 l=2
++  ad=260 pd=66 as=0 ps=0
+M1025 vdd P X_S/b_bar X_S/w_225_n59# CMOSP w=20 l=2
++  ad=0 pd=0 as=260 ps=66
+M1026 X_S/a_bar cin gnd Gnd CMOSN w=10 l=2
++  ad=130 pd=46 as=0 ps=0
+M1027 X_S/a_34_n53# X_S/a_bar vdd X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=1920 pd=256 as=0 ps=0
+M1028 vdd cin X_S/a_87_n53# X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=1960 ps=258
+M1029 gnd P X_S/b_bar Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1030 S X_S/b_bar X_S/a_87_n53# X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=1880 pd=254 as=0 ps=0
+M1031 X_S/a_34_n147# X_S/a_bar S Gnd CMOSN w=20 l=2
++  ad=1920 pd=352 as=960 ps=176
+M1032 S P X_S/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1033 X_S/a_34_n147# cin gnd Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1034 gnd X_S/b_bar X_S/a_34_n147# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1035 X_S/a_34_n53# P S X_S/w_n65_n67# CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 gnd Gnd 17.50fF
+C1 vdd Gnd 8.22fF
+C2 S Gnd 2.66fF
+C3 X_S/w_n65_n67# Gnd 21.27fF
+C4 A Gnd 9.49fF
+C5 X_P/w_n65_n67# Gnd 21.27fF
+
+* ============================================================
+* SINGLE-RUN DELAY CHARACTERIZATION
+*
+* Window 1: A toggles, B=1, Cin=0
+*           => S = NOT(A), Cout = A
+*
+* Window 2: B toggles, A=1, Cin=0
+*           => S = NOT(B), Cout = B
+*
+* Window 3: Cin toggles, A=1, B=0
+*           => S = NOT(Cin), Cout = Cin
+*
+* Rise/fall times = 50 ps.
+* All delays measured at 50% VDD = 0.9 V.
+* ============================================================
+
+* A:
+*   rises 1.00-1.05 ns, falls 3.00-3.05 ns.
+*   returned high at 5 ns for later B/Cin tests.
+Va A gnd PWL(
++ 0ns    0
++ 1.00ns 0
++ 1.05ns 1.8
++ 3.00ns 1.8
++ 3.05ns 0
++ 5.00ns 0
++ 5.05ns 1.8
++ 15ns   1.8)
+
+* B:
+*   held high during A test.
+*   set low before B test,
+*   rises 6.00-6.05 ns, falls 8.00-8.05 ns,
+*   remains low for Cin test.
+Vb B gnd PWL(
++ 0ns    1.8
++ 4.50ns 1.8
++ 4.55ns 0
++ 6.00ns 0
++ 6.05ns 1.8
++ 8.00ns 1.8
++ 8.05ns 0
++ 15ns   0)
+
+* Cin:
+*   held low for A and B tests.
+*   rises 11.00-11.05 ns, falls 13.00-13.05 ns.
+Vcin cin gnd PWL(
++ 0ns     0
++ 11.00ns 0
++ 11.05ns 1.8
++ 13.00ns 1.8
++ 13.05ns 0
++ 15ns    0)
+
+.tran 0.005ns 15ns
+
+
+.control
+run
+
+* ============================================================
+* A -> S / Cout
+* B=1, Cin=0
+* ============================================================
+meas tran t_a_s_hl \
++ TRIG v(A)    VAL=0.9 RISE=1 TD=0.5ns \
++ TARG v(S)    VAL=0.9 FALL=1 TD=0.5ns
+
+meas tran t_a_s_lh \
++ TRIG v(A)    VAL=0.9 FALL=1 TD=2.5ns \
++ TARG v(S)    VAL=0.9 RISE=1 TD=2.5ns
+
+meas tran t_a_cout_lh \
++ TRIG v(A)    VAL=0.9 RISE=1 TD=0.5ns \
++ TARG v(cout) VAL=0.9 RISE=1 TD=0.5ns
+
+meas tran t_a_cout_hl \
++ TRIG v(A)    VAL=0.9 FALL=1 TD=2.5ns \
++ TARG v(cout) VAL=0.9 FALL=1 TD=2.5ns
+
+* ============================================================
+* B -> S / Cout
+* A=1, Cin=0
+* ============================================================
+meas tran t_b_s_hl \
++ TRIG v(B)    VAL=0.9 RISE=1 TD=5.5ns \
++ TARG v(S)    VAL=0.9 FALL=1 TD=5.5ns
+
+meas tran t_b_s_lh \
++ TRIG v(B)    VAL=0.9 FALL=1 TD=7.5ns \
++ TARG v(S)    VAL=0.9 RISE=1 TD=7.5ns
+
+meas tran t_b_cout_lh \
++ TRIG v(B)    VAL=0.9 RISE=1 TD=5.5ns \
++ TARG v(cout) VAL=0.9 RISE=1 TD=5.5ns
+
+meas tran t_b_cout_hl \
++ TRIG v(B)    VAL=0.9 FALL=1 TD=7.5ns \
++ TARG v(cout) VAL=0.9 FALL=1 TD=7.5ns
+
+* ============================================================
+* Cin -> S / Cout
+* A=1, B=0
+* ============================================================
+meas tran t_cin_s_hl \
++ TRIG v(cin)  VAL=0.9 RISE=1 TD=10.5ns \
++ TARG v(S)    VAL=0.9 FALL=1 TD=10.5ns
+
+meas tran t_cin_s_lh \
++ TRIG v(cin)  VAL=0.9 FALL=1 TD=12.5ns \
++ TARG v(S)    VAL=0.9 RISE=1 TD=12.5ns
+
+meas tran t_cin_cout_lh \
++ TRIG v(cin)  VAL=0.9 RISE=1 TD=10.5ns \
++ TARG v(cout) VAL=0.9 RISE=1 TD=10.5ns
+
+meas tran t_cin_cout_hl \
++ TRIG v(cin)  VAL=0.9 FALL=1 TD=12.5ns \
++ TARG v(cout) VAL=0.9 FALL=1 TD=12.5ns
+
+* Optional visual confirmation
+set curplottitle = "Full Adder Delay Test - Inputs"
+plot v(A) v(B) v(cin)
+
+set curplottitle = "Full Adder Delay Test - Outputs"
+plot v(S) v(cout)
+
+* Write results
+echo "1-BIT FULL ADDER POST-LAYOUT DELAY RESULTS" > fulladder_delay.txt
+echo "All delays measured at 50 percent VDD = 0.9 V" >> fulladder_delay.txt
+echo " " >> fulladder_delay.txt
+
+echo "A -> S" >> fulladder_delay.txt
+echo "tpHL = $&t_a_s_hl" >> fulladder_delay.txt
+echo "tpLH = $&t_a_s_lh" >> fulladder_delay.txt
+echo "A -> Cout" >> fulladder_delay.txt
+echo "tpLH = $&t_a_cout_lh" >> fulladder_delay.txt
+echo "tpHL = $&t_a_cout_hl" >> fulladder_delay.txt
+echo " " >> fulladder_delay.txt
+
+echo "B -> S" >> fulladder_delay.txt
+echo "tpHL = $&t_b_s_hl" >> fulladder_delay.txt
+echo "tpLH = $&t_b_s_lh" >> fulladder_delay.txt
+echo "B -> Cout" >> fulladder_delay.txt
+echo "tpLH = $&t_b_cout_lh" >> fulladder_delay.txt
+echo "tpHL = $&t_b_cout_hl" >> fulladder_delay.txt
+echo " " >> fulladder_delay.txt
+
+echo "Cin -> S" >> fulladder_delay.txt
+echo "tpHL = $&t_cin_s_hl" >> fulladder_delay.txt
+echo "tpLH = $&t_cin_s_lh" >> fulladder_delay.txt
+echo "Cin -> Cout" >> fulladder_delay.txt
+echo "tpLH = $&t_cin_cout_lh" >> fulladder_delay.txt
+echo "tpHL = $&t_cin_cout_hl" >> fulladder_delay.txt
+
+.endc
