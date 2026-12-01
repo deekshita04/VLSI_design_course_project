@@ -9,10 +9,10 @@
 .global gnd vdd
 
 Vdd vdd gnd 'SUPPLY'
-va0 A0_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
-va1 A1_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
-va2 A2_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
-va3 A3_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va0 A0_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 4.4ns 0V 4.5ns 1.8V 9.5ns 1.8V 9.6ns 0V 10ns 0V)
+va1 A1_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 4.4ns 0V 4.5ns 1.8V 9.5ns 1.8V 9.6ns 0V 10ns 0V)
+va2 A2_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 4.4ns 0V 4.5ns 1.8V 9.5ns 1.8V 9.6ns 0V 10ns 0V)
+va3 A3_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 4.4ns 0V 4.5ns 1.8V 9.5ns 1.8V 9.6ns 0V 10ns 0V)
 //PULSE(0 1.8 5ns   0.05ns 0.05ns 4.95ns   10ns)
 //PULSE(0 1.8 10ns  0.05ns 0.05ns 9.95ns   20ns)
 //PULSE(0 1.8 20ns  0.05ns 0.05ns 19.95ns  40ns)
@@ -28,7 +28,7 @@ vb3 B3_in gnd 0V
 //PULSE(0 1.8 320ns  0.05ns 0.05ns 319.95ns  640ns)
 //PULSE(0 1.8 640ns  0.05ns 0.05ns 639.95ns 1280ns)
 
-vcin cin gnd 1.8V
+vcin cin gnd pwl (0 0V 4.4ns 0V 4.5ns 1.8V 7.5ns 1.8V 7.6ns 0V 10ns 0V)
 vclk clk gnd PULSE(0V 1.8V 1ns 0.1ns 0.1ns 2ns 4ns)
 
 
@@ -245,8 +245,9 @@ x44 clk s3 S3_out S3_bar vdd gnd dff
 
 .control
 run
-plot V(clk) V(A0_in) V(S0) V(cout)
-//V(S0) V(S1) V(S2) V(S3) V(cout)
+set color0 = white
+set curplottitle=Deekshita-2022102079-I-CLA4-CriticalPath
+plot V(clk) V(cin) v(A0_in)
 .endc
 // c_2 = nand(nand(a_1,b_1), 
 

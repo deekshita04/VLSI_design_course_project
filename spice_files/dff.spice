@@ -71,8 +71,12 @@ C2 D Gnd 2.04fF
 C3 clk Gnd 2.66fF
 C4 B Gnd 2.97fF
 
+.tran 1p 10n 0 1p
 
 .control
 run
-plot V(clk) V(d_in) V(q)
+set color0 = white
+set curplottitle=Deekshita-2022102079-I-DFF-Setup-post-layout
+plot v(clk) v(d_in) v(q) xlimit 1.5n 3n
 .endc
+.end

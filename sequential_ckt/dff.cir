@@ -70,10 +70,13 @@ meas tran q_after  FIND v(q) AT=8n
 
 meas tran tpcq_lh TRIG v(clk) VAL=0.9 TD=4.8n RISE=1
 + TARG v(q) VAL=0.9 TD=4.8n RISE=1
+set color0 = white
+set curplottitle=Deekshita-2022102079-I-DFF-Setup
+plot v(clk) v(d_in) v(q) xlimit 4.70n 5.55n
 
-plot v(clk) v(d_in) v(q)
 .endc
 .end
+
 
 //
 //.tran 0.01ns 10ns 

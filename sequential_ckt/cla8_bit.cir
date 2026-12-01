@@ -13,23 +13,32 @@ va0 A0_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
 va1 A1_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
 va2 A2_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
 va3 A3_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va4 A4_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va5 A5_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va6 A6_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
+va7 A7_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
 //PULSE(0 1.8 5ns   0.05ns 0.05ns 4.95ns   10ns)
 //PULSE(0 1.8 10ns  0.05ns 0.05ns 9.95ns   20ns)
 //PULSE(0 1.8 20ns  0.05ns 0.05ns 19.95ns  40ns)
 //PULSE(0 1.8 40ns  0.05ns 0.05ns 39.95ns  80ns)
 
 
-vb0 B0_in gnd 0V
+vb0 B0_in gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 3.5ns 1.8V 3.6ns 0V 10ns 0V)
 vb1 B1_in gnd 0V
 vb2 B2_in gnd 0V
 vb3 B3_in gnd 0V
+vb4 B4_in gnd 0V
+vb5 B5_in gnd 0V
+vb6 B6_in gnd 0V
+vb7 B7_in gnd 0V
 //PULSE(0 1.8 80ns   0.05ns 0.05ns 79.95ns   160ns)
 //PULSE(0 1.8 160ns  0.05ns 0.05ns 159.95ns  320ns)
 //PULSE(0 1.8 320ns  0.05ns 0.05ns 319.95ns  640ns)
 //PULSE(0 1.8 640ns  0.05ns 0.05ns 639.95ns 1280ns)
 
-vcin cin gnd 1.8V
+*vcin cin gnd 1.8V
 vclk clk gnd PULSE(0V 1.8V 1ns 0.1ns 0.1ns 2ns 4ns)
+VMODE SMID gnd 0V
 
 
 // p_i = a_i XOR b_i
@@ -178,7 +187,7 @@ x5 q B q_bar vdd gnd nand_2
 x6 q_bar C q vdd gnd nand_2 
 .ends dff
 
-.subckt cla_4bit clk cin A0_in B0_in A1_in B1_in A2_in B2_in A3_in B3_in S0_out S1_out S2_out S3_out cout vdd gnd 
+.subckt cla_4bit clk cin A0_in B0_in A1_in B1_in A2_in B2_in A3_in B3_in S0_out S1_out S2_out S3_out cout vdd gnd c4
 // p_i = a_i XOR b_i
 // g_i = a_i AND b_i
 // c_i+1 = nand(g_i',nand(p_i,c_i))
@@ -241,16 +250,26 @@ x43 clk S2 S2_out S2_bar vdd gnd dff
 x44 clk s3 S3_out S3_bar vdd gnd dff 
 .ends cla_4bit
 
-X1 clk gnd A0_in B0_in A1_in B1_in A2_in B2_in A3_in B3_in S0_out S1_out S2_out S3_out cout1 vdd gnd c4_lo cla_4bit
-X2 clk cin A4_in B4_in A5_in B5_in A6_in B6_in A7_in B7_in S4_out S5_out S6_out S7_out cout2 vdd gnd c4_hi cla_4bit
+X1 clk gnd A0_in B0_in A1_in B1_in A2_in B2_in A3_in B3_in S0_out S1_out S2_out S3_out cout1 vdd gnd c4_0 cla_4bit
+X2 clk cin A4_in B4_in A5_in B5_in A6_in B6_in A7_in B7_in S4_out S5_out S6_out S7_out cout2 vdd gnd c4_1 cla_4bit
 XMODE mode_bar SMID vdd gnd inv
 X3 cin_bar c4_lo mode_bar vdd gnd nand_2
 X4 cin cin_bar vdd gnd inv
 .tran 0.01ns 10ns 
 
+
 .control
+alter VMODE 0
 run
-plot V(clk) V(A0_in) V(S0) V(cout)
+set color0 = white
+set curplottitle = "deekshita-2022102079-8bit-mode-0"
+plot v(smid) v(c4_0) v(c4_1) v(cin) 
+
+alter VMODE 1.8
+run
+set color0 = white
+set curplottitle = "deekshita-2022102079-8bit-mode-1"
+plot v(smid) v(c4_0) v(c4_1) v(cin)
 //V(S0) V(S1) V(S2) V(S3) V(cout)
 .endc
 // c_2 = nand(nand(a_1,b_1), 

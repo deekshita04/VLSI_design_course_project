@@ -9050,7 +9050,7 @@ rect 1625 3723 1660 3725
 rect 1534 3707 1535 3723
 rect 1625 3711 1826 3723
 rect 1866 3720 1877 4590
-use dff  DFF_S1 /mnt/c/Users/Deekshita/Documents/iiith/VLSI_design/project
+use dff  DFF_S1
 timestamp 1793622689
 transform 1 0 3436 0 1 817
 box -136 -41 534 298
@@ -9102,15 +9102,15 @@ use dff  DFF_S3
 timestamp 1793622689
 transform 1 0 3436 0 1 1767
 box -136 -41 534 298
-use cla4_core  CLA4 /mnt/c/Users/Deekshita/Documents/iiith/VLSI_design/project
+use cla4_core  CLA4
 timestamp 1794747013
 transform 1 0 137 0 1 200
 box -137 -200 2697 1676
-use inverter  inverter_1 /mnt/c/Users/Deekshita/Documents/iiith/VLSI_design/project
+use inverter  inverter_1
 timestamp 1793033688
 transform 1 0 -2847 0 1 3713
 box -6 -63 47 43
-use nand2  nand2_0 /mnt/c/Users/Deekshita/Documents/iiith/VLSI_design/project
+use nand2  nand2_0
 timestamp 1793033825
 transform 1 0 -2541 0 1 3724
 box -6 -69 99 43

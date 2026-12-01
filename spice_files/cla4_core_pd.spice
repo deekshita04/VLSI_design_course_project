@@ -7,17 +7,17 @@
 .global gnd vdd
 
 Vdd vdd gnd 'SUPPLY'
-va0 A0 gnd 1V
-va1 A1 gnd 1V
-va2 A2 gnd 1V
-va3 A3 gnd 1V
+va0 A0 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 6.5ns 1.8V 6.6ns 0V 10ns 0V)
+va1 A1 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 6.5ns 1.8V 6.6ns 0V 10ns 0V)
+va2 A2 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 6.5ns 1.8V 6.6ns 0V 10ns 0V)
+va3 A3 gnd pwl (0 0V 0.4ns 0V 0.5ns 1.8V 6.5ns 1.8V 6.6ns 0V 10ns 0V)
 
-vb0 B0 gnd 1V
-vb1 B1 gnd 1V
-vb2 B2 gnd 1V
-vb3 B3 gnd 1V
+vb0 B0 gnd 0V
+vb1 B1 gnd 0V
+vb2 B2 gnd 0V
+vb3 B3 gnd 0V
 
-vcin cin gnd pwl (0 0V 4.9ns 0V 5ns 1.8V 10ns 1.8V)
+vcin cin gnd pwl (0 0V 3.4ns 0V 3.5ns 1.8V 7.5ns 1.8V 7.6ns 0V 10ns 0V)
 .option scale=0.09u
 
 M1000 k21 P2 vdd nand2_6/w_50_0# CMOSP w=20 l=2
@@ -458,8 +458,17 @@ C22 A0 Gnd 5.04fF
 C23 B3 Gnd 6.71fF
 C24 P2 Gnd 6.77fF
 
-.tran 0.1ns 10ns
-
+.tran 0.1ns 5ns
+//.measure tran one2zerodelay TRIG v(cin) VAL=0.9 FALL=1 TARG v(C4) VAL=0.9 FALL=1
+.measure tran zero2onedelay TRIG v(cin) VAL=0.9 RISE=1 TARG v(C4) VAL=0.9 RISE=1
 .control
-plot v(S0) v(S1) v(S2) v(S3) v(C4)
+
+run
+set color0 = white
+set curplottitle = "deekshita-2022102079-critical-delay-4-bit-post-layout"
+plot v(A0) V(cin) V(S0) V(S1) v(S2) V(S3) 
+plot v(A0) V(cin) V(C4) xlimit 3n 4.5n
 .endc
+
+// POST LAYOUT CRITICAL PATH DELAY (0to1) - 2.028845e-10 
+// POST LAYOUT CRITICAL PATH DELAY (1to0) - 2.503077e-10

@@ -119,7 +119,9 @@ x5 cout G_c k vdd gnd nand
 
 .control
 run
-plot V(A) V(B) V(S) V(cout)
+set color0 = white
+set curplottitle=Deekshita-2022102079-sigle-bit-full-adder
+plot v(a) v(b) v(cin) v(s) v(cout)
 .endc
 // c_2 = nand(nand(a_1,b_1), 
 
